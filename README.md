@@ -15,7 +15,7 @@ zplaybook/index.html       página do Z Playbook
 zenithbooks/index.html     página do Zenith Books
 zkompas/index.html         página do Z Kompas
 zenith/index.html          página do ZENITH
-zpn-pwa/                   versão web (PWA) do ZPN — v8.1.76
+zpn-pwa/                   versão web (PWA) do ZPN — v8.1.92
 zenith-pwa/                versão web (PWA) do ZENITH — v1.1.48
 favicon.png / favicon.ico  ícone do site
 ```
@@ -28,8 +28,8 @@ novidades, instalação, FAQ, hash SHA-256 copiável e link para a Release.
 ZPN e ZENITH também têm PWA hospedada em subpastas próprias, com `manifest.webmanifest`,
 `sw.js` e ícones — todos com caminhos relativos, compatíveis com o subdiretório do Pages.
 
-- `zpn-pwa/`: cópia da versão **8.1.76** (mais antiga que o AppImage 8.1.92). O site avisa
-  que regras/catálogo podem diferir.
+- `zpn-pwa/`: versão **8.1.92**, igual ao AppImage. gerada a partir do `web/` do build atual
+  (manifest e service worker próprios, com `vendor/` local — sem CDNs externos).
 - `zenith-pwa/`: versão **1.1.48**, igual ao AppImage.
 
 Os dados de um PWA ficam no navegador, separados dos dados do app desktop. Para atualizar
