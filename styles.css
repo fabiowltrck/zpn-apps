@@ -157,10 +157,10 @@ button { cursor: pointer; }
 /* ---------- hero ---------- */
 .hero { position: relative; padding: 96px 0 78px; overflow: hidden; }
 .aurora { position: fixed; border-radius: 50%; filter: blur(90px); opacity: .45; pointer-events: none; animation: drift 18s ease-in-out infinite alternate; }
-.aurora.a { width: 620px; height: 620px; top: -260px; left: -180px; background: radial-gradient(circle, var(--brand), transparent 68%); }
-.aurora.b { width: 560px; height: 560px; top: -120px; right: -160px; background: radial-gradient(circle, var(--brand-2), transparent 68%); animation-delay: -7s; }
+.aurora.a { width: min(560px, 80vw); height: min(560px, 80vw); top: -260px; left: 24px; background: radial-gradient(circle, var(--brand), transparent 68%); }
+.aurora.b { width: min(520px, 76vw); height: min(520px, 76vw); top: -120px; right: 24px; background: radial-gradient(circle, var(--brand-2), transparent 68%); animation-delay: -7s; }
 [data-theme="light"] .aurora { opacity: .2; }
-@keyframes drift { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(50px,40px,0) scale(1.12); } }
+@keyframes drift { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(20px,26px,0) scale(1.08); } }
 .hero-layout { display: grid; grid-template-columns: 1.02fr .98fr; gap: 60px; align-items: center; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 9px;
@@ -354,7 +354,7 @@ button { cursor: pointer; }
 
 .app-hero { position: relative; padding: 62px 0 34px; overflow: hidden; }
 .app-hero::after {
-  content: ""; position: absolute; width: 560px; height: 380px; right: -120px; top: -150px;
+  content: ""; position: absolute; width: min(520px, 76vw); height: 380px; right: 0; top: -150px;
   background: radial-gradient(circle, var(--accent-soft), transparent 68%); filter: blur(40px); pointer-events: none;
 }
 .app-hero-grid { display: grid; grid-template-columns: 116px minmax(0, 1fr) minmax(280px, 380px); gap: 28px; align-items: center; }
