@@ -16,6 +16,9 @@ zenithbooks/index.html     página do Zenith Books
 zkompas/index.html         página do Z Kompas
 zenith/index.html          página do ZENITH
 zpn-pwa/                   versão web (PWA) do ZPN — v8.1.92
+zplaybook-pwa/             versão web (PWA) do Z Playbook — v1.0.4
+zenithbooks-pwa/           versão web (PWA) do Zenith Books — v0.1.1
+zkompas-pwa/               versão web (PWA) do Z Kompas — v1.1.0
 zenith-pwa/                versão web (PWA) do ZENITH — v1.1.48
 favicon.png / favicon.ico  ícone do site
 ```
@@ -25,16 +28,23 @@ novidades, instalação, FAQ, hash SHA-256 copiável e link para a Release.
 
 ## Versões web (PWA)
 
-ZPN e ZENITH também têm PWA hospedada em subpastas próprias, com `manifest.webmanifest`,
+Todos os cinco apps têm PWA hospedada em subpastas próprias, com `manifest.webmanifest`,
 `sw.js` e ícones — todos com caminhos relativos, compatíveis com o subdiretório do Pages.
 
-- `zpn-pwa/`: versão **8.1.92**, igual ao AppImage. gerada a partir do `web/` do build atual
-  (manifest e service worker próprios, com `vendor/` local — sem CDNs externos).
-- `zenith-pwa/`: versão **1.1.48**, igual ao AppImage.
+| Pasta | App | Versão |
+|---|---|---|
+| `zpn-pwa/` | ZPN | 8.1.92 |
+| `zplaybook-pwa/` | Z Playbook | 1.0.4 |
+| `zenithbooks-pwa/` | Zenith Books | 0.1.1 |
+| `zkompas-pwa/` | Z Kompas | 1.1.0 |
+| `zenith-pwa/` | ZENITH | 1.1.48 |
+
+Para os três primeiros desta lista, o `index.html` recebeu o link do manifest e o registro
+do service worker (o `web/` original não tinha). Os ícones 192 foram gerados a partir do 512.
 
 Os dados de um PWA ficam no navegador, separados dos dados do app desktop. Para atualizar
-um PWA, substitua os arquivos da pasta correspondente e faça push. Z Playbook, Zenith Books
-e Z Kompas não tinham manifest/service worker, por isso não foram publicados como PWA.
+um PWA, substitua os arquivos da pasta correspondente e faça push — a versão do `sw.js`
+deve mudar para que o cache antigo seja descartado.
 
 Os AppImages **não** ficam no repositório (o Pages serve arquivos estáticos pequenos).
 Eles são publicados como assets das **Releases**.

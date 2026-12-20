@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <link rel="manifest" href="./manifest.webmanifest">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Z Kompas — um guia do ZPN</title>
+<link rel="stylesheet" href="vendor/fonts/inter.css">
+<link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+<style>
+:root{
+  --bg:#070707; --surface:#111; --surface2:#151515; --line:#262626;
+  --text:#f4f4f4; --muted:#9b9b9b; --dim:#6f6f6f; --r:14px;
+  --shadow:0 6px 24px rgba(0,0,0,.25);
+}
+body.light{
+  --bg:#f4f4f4; --surface:#fff; --surface2:#ececec; --line:#d8d8d8;
+  --text:#111; --muted:#555; --dim:#888; --shadow:0 6px 24px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
+  font-family:Inter,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:#fff;color:#000}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0a0a0a}
+::-webkit-scrollbar-thumb{background:#333;border-radius:10px;border:2px solid #0a0a0a}
+::-webkit-scrollbar-thumb:hover{background:#555}
+button,input,select,textarea{font-family:inherit}
+.app{display:flex;min-height:100vh}
+.side{width:226px;flex-shrink:0;position:sticky;top:0;height:100vh;
+  background:linear-gradient(180deg,#0b0b0b,#050505);border-right:1px solid var(--line);
+  padding:22px 14px;display:flex;flex-direction:column;gap:18px;z-index:20}
+body.light .side{background:linear-gradient(180deg,#fff,#e9e9e9)}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 6px}
+.brand img{width:40px;height:40px;display:block}
+.brand b{display:block;font-size:13px;letter-spacing:.14em}
+.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.08em;margin-top:3px}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button{all:unset;cursor:pointer;padding:11px 12px;border-radius:8px;color:var(--muted);
+  display:flex;gap:11px;align-items:center;font-size:12px;letter-spacing:.02em;position:relative;transition:.18s}
+.nav button i{width:16px;text-align:center;font-size:13px}
+.nav button:hover{background:var(--surface2);color:var(--text)}
+.nav button.active{background:var(--surface2);color:var(--text);font-weight:700}
+.nav button.active:before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:3px;background:var(--text)}
+.side-foot{margin-top:auto;padding:12px 8px;border-top:1px solid var(--line);color:var(--dim);font-size:10px;line-height:1.6}
+.main{flex:1;min-width:0;padding:0 30px 48px}
+.topbar{position:sticky;top:0;z-index:15;display:flex;align-items:center;justify-content:space-between;
+  gap:14px;padding:16px 0 14px;background:linear-gradient(180deg,var(--bg),rgba(0,0,0,0));
+  border-bottom:1px solid var(--line);flex-wrap:wrap}
+body.light .topbar{background:linear-gradient(180deg,var(--bg),rgba(244,244,244,0))}
+body.light .heat i.l3{background:#111}
+body.light .heat i.l2{background:#777}
+body.light .heat i.extra{border-color:#111}
+body.light .bar{background:#ddd}
+body.light .bar>span{background:#111}
+.top-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top-left input[type=month]{width:150px}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.view{display:none;padding-top:22px;animation:fade .16s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.pagehead{margin-bottom:18px}
+.pagehead h1{font-size:22px;margin:0 0 6px;letter-spacing:-.02em}
+.pagehead p{margin:0;color:var(--muted);font-size:12px;max-width:760px;line-height:1.6}
+.hero{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:24px;
+  box-shadow:var(--shadow);margin-bottom:16px}
+.hero .lbl{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.hero .num{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1.05;margin:8px 0;font-variant-numeric:tabular-nums}
+.hero .sub{color:var(--muted);font-size:12px;line-height:1.7}
+.hero .sub b{color:var(--text);font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:14px;margin-bottom:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 4px;font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:700}
+.card .big{font-size:25px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:6px 0}
+.card .small{font-size:11px;color:var(--muted);line-height:1.6;font-variant-numeric:tabular-nums}
+.hr{height:1px;background:var(--line);margin:18px 0}
+.pill{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:var(--surface2);
+  border:1px solid var(--line);font-size:9px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);font-weight:800;margin-right:4px;white-space:nowrap}
+.pill.ok{background:var(--text);color:var(--bg);border-color:var(--text)}
+.pill.mid{color:var(--text);border-color:#666}
+.pill.warn{border-style:dashed;background:transparent;color:var(--muted)}
+.pill.cur{padding:6px 11px;font-size:11px;letter-spacing:.06em}
+.btn{border:1px solid var(--line);background:var(--surface2);color:var(--text);padding:9px 13px;
+  border-radius:8px;cursor:pointer;font-weight:700;font-size:11px;letter-spacing:.03em;transition:.16s}
+.btn:hover{background:#252525;border-color:#666}
+body.light .btn:hover{background:#ddd}
+.btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn.primary:hover{opacity:.85}
+.btn.sm{padding:5px 9px;font-size:10px}
+.btn.danger{color:var(--muted)}
+.btn.danger:hover{color:var(--text);border-color:#888}
+input[type=text],input[type=number],input[type=date],input[type=month],select,textarea{
+  padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);
+  color:var(--text);outline:none;font-size:12px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:#888;box-shadow:0 0 0 2px rgba(255,255,255,.07)}
+label.f{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+.form-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.check{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted);padding-bottom:8px}
+.check input{width:auto;accent-color:var(--text)}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{text-align:left;font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);
+  padding:8px 8px;border-bottom:1px solid var(--line)}
+.tbl td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+.muted{color:var(--muted)}
+.dim{color:var(--dim)}
+.empty{padding:26px;text-align:center;color:var(--muted);border:1px dashed var(--line);
+  border-radius:12px;background:var(--surface);font-size:12px}
+.notice{padding:12px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--line);
+  color:var(--muted);font-size:12px;line-height:1.7}
+.notice.warn{border-style:dashed;color:var(--text)}
+.heat{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 12px}
+.heat i{width:19px;height:19px;border-radius:3px;background:#1c1c1c;display:block}
+.heat i.l1{background:#3c3c3c}.heat i.l2{background:#777}.heat i.l3{background:#fff}
+.heat i.extra{border:1px dashed var(--text);background:transparent}
+.bar{height:5px;background:#2a2a2a;border-radius:999px;overflow:hidden;margin-top:9px}
+.bar>span{display:block;height:100%;background:var(--text);border-radius:999px}
+.tijolo{padding:11px 0;border-bottom:1px solid var(--line)}
+.tijolo:last-child{border-bottom:0}
+.tijolo .top{display:flex;justify-content:space-between;gap:10px;font-size:12px}
+.tijolo .top b{font-variant-numeric:tabular-nums}
+.timeline{position:relative;padding-left:18px;margin-top:10px}
+.timeline:before{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:1px;background:var(--line)}
+.tl-item{position:relative;padding:6px 0 14px;font-size:12px}
+.tl-item:before{content:"";position:absolute;left:-18px;top:11px;width:7px;height:7px;border-radius:50%;
+  background:var(--text);border:2px solid var(--bg)}
+.tl-item .when{color:var(--muted);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.rank{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
+.rank:last-child{border-bottom:0}
+.rank .n{font-size:22px;font-weight:800;color:var(--dim);width:26px;flex-shrink:0;font-variant-numeric:tabular-nums}
+.rank .body{flex:1;min-width:0}
+.rank .acts{display:flex;gap:6px;flex-wrap:wrap}
+.ratebox{display:flex;gap:12px;flex-wrap:wrap}
+.ratebox .r{flex:1;min-width:180px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface2)}
+.ratebox .r b{display:block;font-size:19px;margin-top:5px;font-variant-numeric:tabular-nums}
+.footnote{color:var(--dim);font-size:10px;margin-top:12px;line-height:1.7}
+@media(max-width:900px){.side{width:70px}.brand b,.brand small,.nav button span,.side-foot{display:none}
+  .nav button{justify-content:center}.nav button i{width:auto}.main{padding:0 16px 40px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <img src="icons/zkompas-128.png" alt="Z Kompas">
+      <div><b>Z KOMPAS</b><small>um guia do ZPN</small></div>
+    </div>
+    <nav class="nav" id="nav">
+      <button data-painel="calibragem"><i class="fa-solid fa-sliders"></i><span>Calibração</span></button>
+      <button data-painel="base"><i class="fa-solid fa-ruler-combined"></i><span>Linha de base</span></button>
+      <button data-painel="indicadores"><i class="fa-solid fa-chart-line"></i><span>Indicadores</span></button>
+      <button data-painel="tempo"><i class="fa-regular fa-clock"></i><span>Tempo de vida</span></button>
+      <button data-painel="futuro"><i class="fa-regular fa-calendar-days"></i><span>Compromissos</span></button>
+      <button data-painel="alavancas"><i class="fa-solid fa-wrench"></i><span>Alavancas</span></button>
+      <button data-painel="fechamento"><i class="fa-regular fa-circle-check"></i><span>Fechamento</span></button>
+    </nav>
+    <div class="side-foot">O mapa, não o extrato.<br>Dados só neste dispositivo.</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="top-left">
+        <input type="month" id="mes" data-act="muda-mes" title="Mês de referência">
+        <span class="pill cur" id="pillMoeda">Base R$</span>
+        <span class="pill mid" id="pillTaxa">— /h</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn sm" data-act="carga-exemplo">Carregar exemplo</button>
+        <button class="btn sm" data-act="limpar-exemplo">Limpar exemplo</button>
+        <button class="btn sm" data-act="exportar">Backup</button>
+        <button class="btn sm" data-act="importar">Restaurar</button>
+        <button class="btn sm" data-act="tema" title="Alternar tema"><i class="fa-solid fa-circle-half-stroke"></i></button>
+      </div>
+      <input type="file" id="importFile" accept="application/json" hidden>
+    </header>
+
+    <section class="view" id="v-calibragem">
+      <div class="pagehead"><h1>Calibração</h1>
+        <p>Aqui você define o valor da sua hora e o que entra nela. O app não adivinha nada: se você não informar, o campo fica pendente.</p></div>
+      <div class="grid">
+        <div class="card"><h3>Taxa declarada</h3><div class="big" id="taxaDecl">—</div>
+          <div class="small">Receitas marcadas como "contam para a taxa" ÷ horas trabalhadas.</div></div>
+        <div class="card"><h3>Taxa ZPN</h3><div class="big" id="taxaZpn">—</div>
+          <div class="small">Margem real do ZPN ÷ horas dedicadas ao ZPN.</div></div>
+        <div class="card"><h3>Referência em uso</h3><div class="big" id="taxaUsada">—</div>
+          <div class="small" id="taxaOrigem">—</div></div>
+      </div>
+      <div class="card">
+        <h3>Jornada e suficiência</h3>
+        <div class="form-grid" style="margin-top:12px">
+          <div><label class="f">Horas por dia</label><input type="number" id="cfg-horasPorDia" step="0.25" min="1"></div>
+          <div><label class="f">Dias por semana</label><input type="number" id="cfg-diasPorSemana" step="1" min="1" max="7"></div>
+          <div><label class="f">Horas por mês</label><input type="number" id="cfg-horasTrabalhadas" step="1" min="0"></div>
+          <div><label class="f">Unidade dos períodos</label><select id="cfg-unidadePeriodo">
+            <option value="hora">Horas</option><option value="dia">Dias</option>
+            <option value="semana">Semanas</option><option value="mes">Meses</option></select></div>
+          <div><label class="f">Horas remuneradas/mês</label><input type="number" id="cfg-horasRemuneradas" step="1" min="0"></div>
+          <div><label class="f">Linha de suficiência (R$)</label><input type="number" id="cfg-suficiencia" step="0.01" min="0"></div>
+          <div><label class="f">Referência da hora</label><select id="cfg-taxaReferencia">
+            <option value="declarada">Taxa declarada</option><option value="zpn">Taxa ZPN</option></select></div>
+          <div><label class="f">Margem ZPN (R$)</label><input type="number" id="cfg-zpnMargem" step="0.01" min="0"></div>
+          <div><label class="f">Horas no ZPN</label><input type="number" id="cfg-zpnHoras" step="1" min="0"></div>
+          <div><button class="btn primary" data-act="save-cfg">Salvar calibração</button></div>
+        </div>
+        <div class="footnote" id="periodoAjuda"></div>
+      </div>
+      <div class="grid" style="margin-top:16px">
+        <div class="card"><h3>Contas (só etiquetas)</h3>
+          <div class="form-row" style="margin:12px 0">
+            <input type="text" id="cta-nome" placeholder="Ex.: Cartão, Conta na Polônia" style="flex:1">
+            <button class="btn" data-act="add-conta">Adicionar</button></div>
+          <div id="listaContas"></div>
+          <div class="footnote">Sem saldo, sem número de conta, sem consulta ao banco. Serve só para dizer de onde sai cada registro.</div>
+        </div>
+        <div class="card"><h3>Cotações declaradas por você</h3>
+          <div id="cotacoes"></div>
+          <div style="margin-top:10px"><button class="btn primary" data-act="save-cot">Salvar cotações</button></div>
+          <div class="footnote">O app não busca cotação na internet. Sem cotação, o registro fica "pendente" e não entra nas contas.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="v-base">
+      <div class="pagehead"><h1>Linha de base</h1>
+        <p>O que entra, o que já está prometido e quantos dias seus sobram. Pequenos gastos do dia a dia não entram — só o que decide o mês.</p></div>
+      <div class="hero" id="heroBase"></div>
+      <div class="grid" id="cardsBase"></div>
+      <div class="grid">
+        <div class="card"><h3>Adicionar receita</h3>
+          <div class="form-grid" style="margin-top:12px">
+            <div style="grid-column:1/-1"><label class="f">Descrição</label><input type="text" id="rec-desc" placeholder="Ex.: Venda via ZPN"></div>
+            <div><label class="f">Valor</label><input type="number" id="rec-valor" step="0.01"></div>
+            <div><label class="f">Moeda</label><select id="rec-moeda"></select></div>
+            <div><label class="f">Conta</label><select id="rec-conta"></select></div>
+            <div><label class="f">Confiança</label><select id="rec-conf"><option value="exato">Exato</option><option value="declarado">Declarado</option><option value="palpite">Palpite</option></select></div>
+            <div><label class="f">Competência</label><input type="month" id="rec-mes"></div>
+          </div>
+          <div class="form-row" style="margin-top:10px">
+            <label class="check"><input type="checkbox" id="rec-taxa" checked> Conta para calcular minha hora</label>
+            <div style="min-width:140px"><label class="f">Recorrência</label><select id="rec-recorrencia"></select></div>
+            <button class="btn primary" data-act="add-rec">Adicionar receita</button></div>
+        </div>
+        <div class="card"><h3>Adicionar despesa</h3>
+          <div class="form-grid" style="margin-top:12px">
+            <div style="grid-column:1/-1"><label class="f">Descrição</label><input type="text" id="des-desc" placeholder="Ex.: Aluguel"></div>
+            <div><label class="f">Valor</label><input type="number" id="des-valor" step="0.01"></div>
+            <div><label class="f">Moeda</label><select id="des-moeda"></select></div>
+            <div><label class="f">Conta</label><select id="des-conta"></select></div>
+            <div><label class="f">Natureza</label><select id="des-nat">
+              <option value="fixo">Compromisso fixo</option><option value="recorrente">Recorrente</option>
+              <option value="pontual">Pontual consciente</option></select></div>
+            <div><label class="f">Papel</label><select id="des-papel">
+              <option value="sobrevivencia">Sobrevivência</option><option value="manutencao">Manutenção</option>
+              <option value="crescimento">Crescimento</option><option value="ruido">Ruído</option>
+              <option value="imposto">Imposto</option></select></div>
+            <div><label class="f">Confiança</label><select id="des-conf"><option value="exato">Exato</option><option value="declarado">Declarado</option><option value="palpite">Palpite</option></select></div>
+            <div><label class="f">Competência</label><input type="month" id="des-mes"></div>
+            <div><label class="f">Recorrência</label><select id="des-recorrencia"></select></div>
+          </div>
+          <div class="form-row" style="margin-top:10px">
+            <button class="btn primary" data-act="add-des">Adicionar despesa</button></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px"><h3>Receitas do mês</h3><div id="listaRec" style="margin-top:10px"></div></div>
+      <div class="card" style="margin-top:16px"><h3>Despesas do mês</h3><div id="listaDes" style="margin-top:10px"></div></div>
+    </section>
+
+    <section class="view" id="v-tempo">
+      <div class="pagehead"><h1>Tempo de vida</h1>
+        <p>Cada compromisso vira horas e dias. Branco é dia já prometido; escuro é seu; tracejado é dia extra que faltaria para fechar o mês.</p></div>
+      <div class="grid">
+        <div class="card"><h3>Mapa do mês</h3><div class="heat" id="heat"></div>
+          <div class="small muted" id="heatLeg"></div></div>
+        <div class="card"><h3>Dias invisíveis</h3><div class="big" id="invisiveis">—</div>
+          <div class="small">Horas trabalhadas a mais do que as remuneradas, divididas pelo seu dia padrão. Sem juízo — só informação.</div></div>
+      </div>
+      <div class="card"><h3>Tijolos de compromisso</h3><div id="tijolos" style="margin-top:10px"></div></div>
+      <div class="card" style="margin-top:16px"><h3>Tradução em tempo</h3><div id="traducao" style="margin-top:10px"></div></div>
+    </section>
+
+    <section class="view" id="v-futuro">
+      <div class="pagehead"><h1>Compromissos do futuro</h1>
+        <p>O que já estava decidido antes do mês começar. Você vê hoje o que vai custar daqui a três meses — e de onde sai.</p></div>
+      <div class="card"><h3>Adicionar compromisso</h3>
+        <div class="form-grid" style="margin-top:12px">
+          <div style="grid-column:1/-1"><label class="f">Descrição</label><input type="text" id="comp-desc" placeholder="Ex.: Renovação do seguro"></div>
+          <div><label class="f">Valor previsto</label><input type="number" id="comp-valor" step="0.01"></div>
+          <div><label class="f">Faixa mínima (opcional)</label><input type="number" id="comp-min" step="0.01"></div>
+          <div><label class="f">Faixa máxima (opcional)</label><input type="number" id="comp-max" step="0.01"></div>
+          <div><label class="f">Moeda</label><select id="comp-moeda"></select></div>
+          <div><label class="f">Conta</label><select id="comp-conta"></select></div>
+          <div><label class="f">Data prevista</label><input type="date" id="comp-data"></div>
+          <div><label class="f">Confiança</label><select id="comp-conf"><option value="declarado">Declarado</option><option value="palpite">Palpite</option><option value="exato">Exato</option></select></div>
+          <div><label class="f">Recorrência</label><select id="comp-recorrencia"></select></div>
+        </div>
+        <div style="margin-top:10px"><button class="btn primary" data-act="add-comp">Adicionar compromisso</button></div>
+      </div>
+      <div class="card" style="margin-top:16px"><h3>Linha do tempo</h3><div id="timeline"></div></div>
+    </section>
+
+    <section class="view" id="v-alavancas">
+      <div class="pagehead"><h1>Alavancas</h1>
+        <p>Três perguntas só: o que você vai fazer, quanto libera por mês e quanto trabalho dá. O app ordena por efeito dividido pelo esforço. Ele nunca sugere cortar o que você marcou como escolha consciente.</p></div>
+      <div class="card"><h3>Adicionar alavanca</h3>
+        <div class="form-grid" style="margin-top:12px">
+          <div style="grid-column:1/-1"><label class="f">O que você vai fazer?</label><input type="text" id="alv-desc" placeholder="Ex.: Cancelar assinatura esquecida"></div>
+          <div style="grid-column:1/-1"><label class="f">Despesa alvo</label><select id="alv-desp"></select></div>
+          <div><label class="f">Libera por mês (R$)</label><input type="number" id="alv-efeito" step="0.01"></div>
+          <div><label class="f">Esforço (minutos)</label><input type="number" id="alv-esforco" step="1" min="1" value="15"></div>
+        </div>
+        <div style="margin-top:10px"><button class="btn primary" data-act="add-alv">Adicionar alavanca</button></div>
+      </div>
+      <div class="card" style="margin-top:16px"><h3>Ordem sugerida</h3><div id="alavancas"></div></div>
+      <div class="card" style="margin-top:16px"><h3>Ruído detectado</h3><div id="ruido" style="margin-top:8px"></div>
+        <div class="footnote">Despesas marcadas como ruído ganham um atalho aqui. Você continua decidindo se vira alavanca.</div></div>
+    </section>
+
+    <section class="view" id="v-indicadores">
+      <div class="pagehead"><h1>Indicadores</h1>
+        <p>Números que respondem perguntas que um extrato não faz: quanto da sua renda já está presa, quanto tempo você precisa trabalhar para viver, e quanto existe de alavanca disponível.</p></div>
+      <div class="grid" id="kpis"></div>
+      <div class="card"><h3>Leitura rápida</h3><div id="kpiExtra" style="margin-top:10px"></div></div>
+    </section>
+
+    <section class="view" id="v-fechamento">
+      <div class="pagehead"><h1>Fechamento</h1>
+        <p>O mês fecha ou não fecha. Se faltar dinheiro, o app mostra quantos dias de trabalho extras seriam necessários — sem criar dinheiro e sem chutar número.</p></div>
+      <div class="hero" id="heroFecha"></div>
+      <div class="grid" id="cardsFecha"></div>
+      <div class="card"><h3>Avisos</h3><div id="avisos" style="margin-top:10px"></div>
+        <div style="margin-top:14px"><button class="btn" data-act="rascunho">Criar rascunho de receita para cobrir o déficit</button></div>
+        <div class="footnote">O rascunho entra como "palpite" e não conta para a taxa da sua hora. Você pode editar ou apagar depois.</div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const KEY='zkompas_v1';
+const MOEDAS={BRL:'R$',USD:'US$',EUR:'€',PLN:'zł'};
+const uid=()=>Math.random().toString(36).slice(2,9);
+
+function blank(){
+  return {version:1,mes:'2026-12',
+    config:{horasPorDia:8,diasPorSemana:5,horasTrabalhadas:160,horasRemuneradas:160,
+      suficiencia:4000,taxaReferencia:'declarada',zpnMargem:0,zpnHoras:0,unidadePeriodo:'dia'},
+    contas:[{id:uid(),nome:'Conta principal'},{id:uid(),nome:'Cartão'}],
+    cotacoes:{USD:{valor:0,data:'',confianca:'declarado'},EUR:{valor:0,data:'',confianca:'declarado'},PLN:{valor:0,data:'',confianca:'declarado'}},
+    receitas:[],despesas:[],compromissos:[],alavancas:[]};
+}
+function load(){
+  try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.version===1){
+    const b=blank();return Object.assign({},b,j,{config:Object.assign({},b.config,j.config||{}),
+      cotacoes:Object.assign({},b.cotacoes,j.cotacoes||{})});
+  }}catch(e){}return blank();
+}
+let S=load();
+function save(){localStorage.setItem(KEY,JSON.stringify(S));renderAll();}
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmt(x){return (Number(x)||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function money(x){return 'R$ '+fmt(x);}
+function n(x){return Number(x)||0;}
+function inicioReg(x){return String(x.competencia||x.dataPrevista||'').slice(0,7);}
+function recorrencia(x){if(typeof x.recorrencia==='number')return x.recorrencia;return x.rec?1:0;}
+function mesesEntre(a,b){const [ay,am]=a.split('-').map(Number),[by,bm]=b.split('-').map(Number);
+  return (by-ay)*12+(bm-am);}
+function apareceNoMes(x){const ini=inicioReg(x);if(!ini)return false;
+  const diff=mesesEntre(ini,S.mes),r=recorrencia(x);
+  return r>0?(diff>=0&&diff<r):diff===0;}
+function mesList(a){return a.filter(apareceNoMes);}
+function optRecorrencia(atual){const v=[0,1,3,6,9,12,24,36,48];
+  const nome=x=>x===0?'Não repete':x===1?'Todo mês':x+' meses';
+  return v.map(x=>'<option value="'+x+'"'+(x===(atual||0)?' selected':'')+'>'+nome(x)+'</option>').join('');}
+function recPill(x){const r=recorrencia(x);if(r<=0)return '';
+  const diff=mesesEntre(inicioReg(x),S.mes);
+  return '<span class="pill">'+(r===1?'todo mês':'repete '+r+'x')+(diff>0?' · '+(diff+1)+'/'+r:'')+'</span>';}
+function unidadeTitulo(){return {hora:'Horas',dia:'Dias',semana:'Semanas',mes:'Meses'}[S.config.unidadePeriodo||'dia'];}
+function unidadeHoras(u){const hpd=n(S.config.horasPorDia)||8,dps=n(S.config.diasPorSemana)||5;
+  const hm=n(S.config.horasTrabalhadas)||hpd*20;
+  return u==='hora'?1:u==='dia'?hpd:u==='semana'?hpd*dps:hm;}
+function fmtPeriodo(horas){const u=S.config.unidadePeriodo||'dia';
+  const f=(n(horas)||0)/unidadeHoras(u),s=f.toFixed(1).replace('.',',');
+  const un={hora:'h',dia:f===1?'dia':'dias',semana:f===1?'semana':'semanas',mes:f===1?'mês':'meses'}[u];
+  return s+' '+un;}
+function papelPill(p){const m={sobrevivencia:'sobrevivência',manutencao:'manutenção',
+  crescimento:'crescimento',ruido:'ruído',imposto:'imposto'};
+  return m[p]?'<span class="pill '+(p==='ruido'?'mid':'')+'">'+m[p]+'</span>':'';}
+function labelMes(m){try{const d=new Date(+m.slice(0,4),+m.slice(5,7)-1,1);
+  return d.toLocaleString('pt-BR',{month:'long',year:'numeric'});}catch(e){return m;}}
+function diasNoMes(){const [a,b]=S.mes.split('-').map(Number);return new Date(a,b,0).getDate();}
+function confPill(c){return c==='exato'?'<span class="pill ok">exato</span>':c==='declarado'?'<span class="pill mid">declarado</span>':'<span class="pill warn">palpite</span>';}
+
+function conv(x){
+  const m=x.moeda||'BRL',v=n(x.valor);
+  if(m==='BRL')return {v,low:v,high:v,pending:false};
+  const c=S.cotacoes[m],r=n(c&&c.valor);
+  if(!(r>0))return {v:0,low:0,high:0,pending:true};
+  const base=v*r,sp=x.confianca==='palpite'?0.10:0;
+  return {v:base,low:base*(1-sp),high:base*(1+sp),pending:false};
+}
+function agg(list){
+  let v=0,low=0,high=0,pending=0,estimados=0;
+  for(const r of list){const c=conv(r);if(c.pending){pending++;continue;}
+    v+=c.v;low+=c.low;high+=c.high;if(r.confianca==='palpite')estimados++;}
+  return {v,low,high,pending,estimados};
+}
+function taxaInfo(){
+  const rec=agg(S.receitas.filter(r=>r.serveParaTaxa&&apareceNoMes(r)));
+  const decl=n(S.config.horasTrabalhadas)>0?rec.v/n(S.config.horasTrabalhadas):0;
+  const zpn=n(S.config.zpnHoras)>0?n(S.config.zpnMargem)/n(S.config.zpnHoras):0;
+  const usar=S.config.taxaReferencia==='zpn'&&zpn>0?zpn:decl;
+  return {decl,zpn,taxa:usar,origem:S.config.taxaReferencia==='zpn'&&zpn>0?'ZPN':'declarada',rec};
+}
+function calc(){
+  const t=taxaInfo(),hpd=n(S.config.horasPorDia)||8;
+  const recs=mesList(S.receitas),desps=mesList(S.despesas);
+  const fixas=desps.filter(d=>(d.natureza==='fixo'||d.natureza==='recorrente')&&!(d.encerradaEm&&d.encerradaEm<=S.mes));
+  const comps=S.compromissos.filter(apareceNoMes);
+  const pseudoComp=comps.map(c=>({valor:c.faixa&&c.faixa.length===2?(n(c.faixa[0])+n(c.faixa[1]))/2:c.valor,
+    moeda:c.moeda,confianca:c.confianca}));
+  const aRec=agg(recs),aFix=agg(fixas),aComp=agg(pseudoComp);
+  const entradas=aRec.v,compromissos=aFix.v+aComp.v,margem=entradas-compromissos;
+  const baixo=aRec.low-aFix.high-aComp.high,alto=aRec.high-aFix.low-aComp.low;
+  const h=t.taxa>0?margem/t.taxa:0,hComp=t.taxa>0?compromissos/t.taxa:0;
+  const dias=t.taxa>0?h/hpd:0,diasComp=t.taxa>0?hComp/hpd:0;
+  const invisiveis=Math.max(0,n(S.config.horasTrabalhadas)-n(S.config.horasRemuneradas))/hpd;
+  return {t,recs,desps,fixas,comps,aRec,aFix,aComp,entradas,compromissos,margem,baixo,alto,
+    h,hComp,dias,diasComp,invisiveis,abaixo:n(S.config.suficiencia)>0&&entradas<n(S.config.suficiencia)};
+}
+function rangeTxt(c){
+  const same=Math.abs(c.high-c.low)<0.01;
+  return same?money(c.v):money(c.low)+' – '+money(c.high);
+}
+function optMoeda(sel,atual){return Object.keys(MOEDAS).map(m=>'<option value="'+m+'"'+(m===atual?' selected':'')+'>'+m+'</option>').join('');}
+function optConta(sel,atual){let s=atual?'':'<option value="">Sem conta</option>';
+  for(const c of S.contas)s+='<option value="'+esc(c.id)+'"'+(c.id===atual?' selected':'')+'>'+esc(c.nome)+'</option>';
+  return s;}
+function nomeConta(id){const c=S.contas.find(x=>x.id===id);return c?c.nome:'—';}
+
+function show(p){
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='v-'+p));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.painel===p));
+  window.scrollTo(0,0);
+}
+function renderTop(t){
+  $('mes').value=S.mes;$('pillMoeda').textContent='Base R$';
+  $('pillTaxa').textContent=t.taxa>0?money(t.taxa)+'/h':'— /h';
+}
+function renderCalibragem(t){
+  $('taxaDecl').textContent=t.decl>0?money(t.decl):'—';
+  $('taxaZpn').textContent=t.zpn>0?money(t.zpn):'—';
+  $('taxaUsada').textContent=t.taxa>0?money(t.taxa):'—';
+  $('taxaOrigem').textContent=t.taxa>0?'Origem: '+t.origem:'Informe receita e horas, ou margem e horas do ZPN.';
+  const c=S.config;
+  $('cfg-horasPorDia').value=c.horasPorDia;$('cfg-diasPorSemana').value=c.diasPorSemana;
+  $('cfg-horasTrabalhadas').value=c.horasTrabalhadas;
+  $('cfg-horasRemuneradas').value=c.horasRemuneradas;$('cfg-suficiencia').value=c.suficiencia;
+  $('cfg-zpnMargem').value=c.zpnMargem;$('cfg-zpnHoras').value=c.zpnHoras;
+  $('cfg-taxaReferencia').value=c.taxaReferencia;$('cfg-unidadePeriodo').value=c.unidadePeriodo||'dia';
+  $('periodoAjuda').textContent='1 dia = '+c.horasPorDia+'h · 1 semana = '+(n(c.horasPorDia)*n(c.diasPorSemana))+
+    'h · 1 mês = '+c.horasTrabalhadas+'h. Unidade atual: '+unidadeTitulo().toLowerCase()+
+    '. Trocar a unidade muda só a escala exibida — os valores em reais não mudam.';
+  $('listaContas').innerHTML=S.contas.length?S.contas.map(c=>
+    '<div class="form-row" style="justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)">'+
+    '<span style="font-size:12px"><i class="fa-solid fa-tag muted"></i> '+esc(c.nome)+'</span>'+
+    '<button class="btn sm danger" data-act="del-conta" data-id="'+esc(c.id)+'"><i class="fa-solid fa-xmark"></i></button></div>').join('')
+    :'<div class="empty">Nenhuma conta. Adicione um nome qualquer — só etiqueta.</div>';
+  $('cotacoes').innerHTML=['USD','EUR','PLN'].map(m=>{
+    const q=S.cotacoes[m]||{};
+    return '<div class="form-grid" style="margin-bottom:9px">'+
+      '<div><label class="f">'+MOEDAS[m]+' — 1 unidade em R$</label><input type="number" step="0.0001" min="0" id="cot-'+m+'" value="'+(q.valor||'')+'" placeholder="pendente"></div>'+
+      '<div><label class="f">Data</label><input type="date" id="cot-'+m+'-data" value="'+esc(q.data||'')+'"></div>'+
+      '<div><label class="f">Origem</label><select id="cot-'+m+'-conf"><option value="declarado"'+(q.confianca!=='palpite'?' selected':'')+'>Declarado</option><option value="palpite"'+(q.confianca==='palpite'?' selected':'')+'>Palpite</option></select></div>'+
+      '</div>';
+  }).join('')+'<div class="pill ok" style="margin-top:4px">R$ 1,0000 fixo</div>';
+}
+function renderBase(c,t){
+  const neg=c.margem<0;
+  $('heroBase').innerHTML='<div class="lbl">'+(neg?unidadeTitulo()+' adicionais necessários':unidadeTitulo()+' livres')+'</div>'+
+    '<div class="num">'+(t.taxa>0?fmtPeriodo(Math.abs(c.h)):'—')+'</div>'+
+    '<div class="sub">'+(t.taxa>0?'Marcando <b>'+money(Math.abs(c.margem))+'</b> a '+money(t.taxa)+'/hora, com dia de <b>'+n(S.config.horasPorDia)+'h</b>.':
+      'Sem taxa definida, não dá para converter em tempo.')+
+      (c.aRec.pending||c.aFix.pending||c.aComp.pending?'<br><span class="pill warn">'+'registros sem cotação: '+(c.aRec.pending+c.aFix.pending+c.aComp.pending)+'</span>':'')+'</div>';
+  const cards=[
+    ['Receitas do mês',rangeTxt(c.aRec),(c.aRec.estimados?'contém palpite; ':'')+'valor exato quando marcado'],
+    ['Compromissos',rangeTxt({low:c.aFix.low+c.aComp.low,v:c.aFix.v+c.aComp.v,high:c.aFix.high+c.aComp.high}),
+      'fixos + recorrentes + compromissos que vencem em '+labelMes(S.mes)],
+    ['Margem de manobra',rangeTxt({low:c.baixo,v:c.margem,high:c.alto}),
+      t.taxa>0?fmtPeriodo(c.h):'—'],
+    ['Linha de suficiência',money(n(S.config.suficiencia)),c.abaixo?'Receita abaixo da linha':'Receita acima da linha']
+  ];
+  $('cardsBase').innerHTML=cards.map(x=>'<div class="card"><h3>'+x[0]+'</h3><div class="big">'+x[1]+'</div><div class="small">'+x[2]+'</div></div>').join('');
+  const linha=(r,tipo)=>{
+    const cv=conv(r);
+    return '<tr><td>'+esc(r.desc)+' '+(r.exemplo?'<span class="pill">exemplo</span>':'')+' '+confPill(r.confianca)+
+      (tipo==='des'?papelPill(r.papel):'')+'</td>'+
+      '<td class="muted">'+esc(nomeConta(r.contaId))+'</td>'+
+      '<td class="num">'+MOEDAS[r.moeda||'BRL']+' '+fmt(r.valor)+(r.moeda&&r.moeda!=='BRL'?' → '+(cv.pending?'<span class="pill warn">-sem cotação</span>':money(cv.v)):'')+'</td>'+
+      '<td class="num">'+(r.serveParaTaxa?'<span class="pill ok">taxa</span>':'')+recPill(r)+
+      '<button class="btn sm danger" data-act="del-'+tipo+'" data-id="'+esc(r.id)+'"><i class="fa-solid fa-xmark"></i></button></td></tr>';
+  };
+  $('listaRec').innerHTML=c.recs.length?'<table class="tbl"><tr><th>Receita</th><th>Conta</th><th style="text-align:right">Valor</th><th></th></tr>'+
+    c.recs.map(r=>linha(r,'rec')).join('')+'</table>':'<div class="empty">Nenhuma receita neste mês. Adicione acima.</div>';
+  $('listaDes').innerHTML=c.desps.length?'<table class="tbl"><tr><th>Despesa</th><th>Conta</th><th style="text-align:right">Valor</th><th></th></tr>'+
+    c.desps.map(d=>linha(d,'des')+(d.encerradaEm&&d.encerradaEm<=S.mes?'<tr><td colspan="4"><span class="pill warn">encerrada por alavanca em '+esc(d.encerradaEm)+'</span></td></tr>':'')).join('')+'</table>'
+    :'<div class="empty">Nenhuma despesa neste mês. Só registre o que decide o mês.</div>';
+  ['rec','des','comp'].forEach(p=>{const el=$(p+'-moeda');if(el)el.innerHTML=optMoeda(el,S.mes&&'BRL');
+    const ct=$(p+'-conta');if(ct)ct.innerHTML=optConta(ct,null);
+    const rc=$(p+'-recorrencia');if(rc)rc.innerHTML=optRecorrencia(0);});
+  $('rec-mes').value=S.mes;$('des-mes').value=S.mes;
+}
+function renderTempo(c,t){
+  const total=diasNoMes(),fechados=Math.min(total,Math.max(0,Math.round(c.diasComp)));
+  const extras=t.taxa>0&&c.margem<0?Math.min(8,Math.ceil(-c.dias)):0;
+  let h='';for(let i=0;i<total;i++)h+='<i class="'+(i<fechados?(fechados>total/2?'l3':'l2'):'')+'" title="Dia '+(i+1)+'"></i>';
+  for(let i=0;i<extras;i++)h+='<i class="extra" title="Dia adicional necessário"></i>';
+  $('heat').innerHTML=h;
+  $('heatLeg').innerHTML=fechados+' dias comprometidos · '+(total-fechados)+' dias livres'+(extras?' · '+extras+' dia(s) extra(s)':'');
+  $('invisiveis').textContent=fmtPeriodo(c.invisiveis*n(S.config.horasPorDia||8));
+  const totalComp=c.compromissos||1;
+  const rows=c.fixas.map(d=>{const cv=conv(d);const hh=t.taxa>0?cv.v/t.taxa:0;
+    return '<div class="tijolo"><div class="top"><span>'+esc(d.desc)+' '+papelPill(d.papel)+' <span class="muted">'+esc(nomeConta(d.contaId))+'</span></span>'+
+      '<b>'+money(cv.v)+' · '+fmtPeriodo(hh)+'</b></div>'+
+      '<div class="bar"><span style="width:'+Math.min(100,cv.v/totalComp*100).toFixed(1)+'%"></span></div></div>';});
+  $('tijolos').innerHTML=rows.length?rows.join(''):'<div class="empty">Sem compromissos fixos neste mês.</div>';
+  const tr=c.recs.concat(c.desps).map(r=>({r,cv:conv(r)})).filter(x=>!x.cv.pending)
+    .sort((a,b)=>b.cv.v-a.cv.v).slice(0,12);
+  $('traducao').innerHTML=tr.length?'<table class="tbl"><tr><th>Registro</th><th style="text-align:right">Valor</th><th style="text-align:right">Horas</th><th style="text-align:right">'+unidadeTitulo()+'</th></tr>'+
+    tr.map(x=>'<tr><td>'+esc(x.r.desc)+' '+papelPill(x.r.papel)+'</td><td class="num">'+money(x.cv.v)+'</td><td class="num">'+
+      (t.taxa>0?(x.cv.v/t.taxa).toFixed(2).replace('.',','):'—')+'</td><td class="num">'+
+      (t.taxa>0?fmtPeriodo(x.cv.v/t.taxa):'—')+'</td></tr>').join('')+'</table>'
+    :'<div class="empty">Adicione receitas e despesas para ver a tradução em tempo.</div>';
+}
+function renderFuturo(){
+  const lista=S.compromissos.slice().sort((a,b)=>String(a.dataPrevista).localeCompare(String(b.dataPrevista)));
+  $('timeline').innerHTML=lista.length?lista.map(c=>{
+    const cv=conv(c),faixa=c.faixa&&c.faixa.length===2?' <span class="muted">('+money(c.faixa[0])+'–'+money(c.faixa[1])+')</span>':'';
+    const d=c.dataPrevista?new Date(c.dataPrevista+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'}):'sem data';
+    return '<div class="tl-item"><div class="when">'+esc(d)+' · '+esc(nomeConta(c.contaId))+'</div>'+
+      '<div style="margin:3px 0"><b>'+esc(c.desc)+'</b> '+confPill(c.confianca)+recPill(c)+(c.exemplo?' <span class="pill">exemplo</span>':'')+'</div>'+
+      '<div class="muted" style="font-size:11px">'+MOEDAS[c.moeda||'BRL']+' '+fmt(c.valor)+faixa+
+      (c.moeda&&c.moeda!=='BRL'?' → '+(cv.pending?'<span class="pill warn">sem cotação</span>':money(cv.v)):'')+
+      ' · decidido em '+esc(c.decididoEm||'—')+'</div>'+
+      '<button class="btn sm danger" style="margin-top:6px" data-act="del-comp" data-id="'+esc(c.id)+'">remover</button></div>';
+  }).join(''):'<div class="empty">Nenhum compromisso futuro registrado.</div>';
+  const el=$('comp-moeda');if(el)el.innerHTML=optMoeda(el,'BRL');
+  const ct=$('comp-conta');if(ct)ct.innerHTML=optConta(ct,null);
+}
+function renderAlavancas(t){
+  const ativas=S.despesas.filter(d=>!(d.encerradaEm&&d.encerradaEm<=S.mes)&&
+    (d.natureza==='fixo'||d.natureza==='recorrente'));
+  const sel=$('alv-desp');sel.innerHTML=ativas.map(d=>'<option value="'+esc(d.id)+'">'+esc(d.desc)+' — '+money(n(d.valor))+'</option>').join('');
+  const lista=S.alavancas.slice().sort((a,b)=>{
+    const ra=n(a.efeito)/Math.max(1,n(a.esforco)),rb=n(b.efeito)/Math.max(1,n(b.esforco));return rb-ra;});
+  $('alavancas').innerHTML=lista.length?lista.map((a,i)=>{
+    const feita=a.status==='feita',d=S.despesas.find(x=>x.id===a.despesaId);
+    const hh=t.taxa>0?n(a.efeito)/t.taxa:0;
+    return '<div class="rank"><div class="n">'+(i+1)+'</div><div class="body">'+
+      '<div><b>'+esc(a.desc)+'</b> '+(feita?'<span class="pill ok">feita</span>':'<span class="pill">planejada</span>')+(a.exemplo?' <span class="pill">exemplo</span>':'')+'</div>'+
+      '<div class="small muted" style="margin-top:4px">Alvo: '+esc(d?d.desc:'—')+' · libera '+money(n(a.efeito))+'/mês · '+
+      (t.taxa>0?fmtPeriodo(hh):'—')+' por '+(n(a.esforco)||1)+'min de esforço</div>'+
+      '<div class="acts" style="margin-top:8px">'+
+      (feita?'<button class="btn sm" data-act="undo-alv" data-id="'+esc(a.id)+'">desfazer</button>':
+        '<button class="btn sm primary" data-act="done-alv" data-id="'+esc(a.id)+'">marcar feita</button>')+
+      '<button class="btn sm danger" data-act="del-alv" data-id="'+esc(a.id)+'">remover</button></div></div></div>';
+  }).join(''):'<div class="empty">Nenhuma alavanca. Lembre: só o que você decidiu mexer — o doce de R$ 3 fica de fora.</div>';
+  const ruidos=S.despesas.filter(d=>d.papel==='ruido'&&!(d.encerradaEm&&d.encerradaEm<=S.mes));
+  const jaTem=new Set(S.alavancas.map(a=>a.despesaId));
+  $('ruido').innerHTML=ruidos.length?ruidos.map(d=>{
+    const cv=conv(d);
+    return '<div class="rank"><div class="n"><i class="fa-solid fa-triangle-exclamation"></i></div><div class="body">'+
+      '<div><b>'+esc(d.desc)+'</b> <span class="pill mid">ruído</span> '+recPill(d)+'</div>'+
+      '<div class="small muted" style="margin-top:4px">'+money(cv.v)+'/mês · '+esc(nomeConta(d.contaId))+'</div>'+
+      '<div class="acts" style="margin-top:8px">'+(jaTem.has(d.id)?'<span class="pill ok">já tem alavanca</span>':
+        '<button class="btn sm primary" data-act="alv-ruido" data-id="'+esc(d.id)+'">criar alavanca</button>')+'</div></div></div>';
+  }).join(''):'<div class="empty">Nenhuma despesa marcada como ruído. Ótimo.</div>';
+}
+function renderFechamento(c,t){
+  const neg=c.margem<0;
+  $('heroFecha').innerHTML='<div class="lbl">'+(neg?'Falta':'Sobra')+'</div>'+
+    '<div class="num">'+(neg?money(-c.margem):money(c.margem))+'</div>'+
+    '<div class="sub">'+(neg?'Faltam <b>'+money(-c.margem)+'</b> para equalizar o mês.':
+      'Sobra <b>'+money(c.margem)+'</b> depois dos compromissos.')+
+      (neg&&t.taxa>0?'<br>Isso equivale a <b>'+fmtPeriodo(-c.h)+'</b> de trabalho extra ao seu valor/hora.':'')+'</div>';
+  const itens=[
+    ['Intervalo estimado',rangeTxt({low:c.baixo,v:c.margem,high:c.alto}),'Quando há palpite, o número vira faixa — nunca um total falso.'],
+    ['Receitas',money(c.entradas),c.aRec.pending+' sem cotação'],
+    ['Compromissos',money(c.compromissos),c.aFix.pending+c.aComp.pending+' sem cotação'],
+    ['Suficiência',money(n(S.config.suficiencia)),c.abaixo?'Abaixo da linha':'Acima da linha']
+  ];
+  $('cardsFecha').innerHTML=itens.map(x=>'<div class="card"><h3>'+x[0]+'</h3><div class="big">'+x[1]+'</div><div class="small">'+x[2]+'</div></div>').join('');
+  const av=[];
+  const pend=c.aRec.pending+c.aFix.pending+c.aComp.pending+S.compromissos.filter(x=>conv(x).pending).length;
+  if(pend)av.push(pend+' registro(s) sem cotação ficaram de fora das contas. Declare a cotação na Calibração.');
+  if(c.aRec.estimados+c.aFix.estimados+c.aComp.estimados)av.push('Existem registros marcados como palpite. Os totais aparecem em faixa.');
+  if(c.abaixo)av.push('A receita está abaixo da linha de suficiência.');
+  if(t.taxa<=0)av.push('Sem taxa definida, horas e dias não podem ser calculados.');
+  if(c.invisiveis>0)av.push(fmtPeriodo(c.invisiveis*(n(S.config.horasPorDia)||8))+
+    ' invisíveis: horas trabalhadas acima das remuneradas.');
+  $('avisos').innerHTML=av.length?av.map(a=>'<div class="notice warn" style="margin-bottom:8px">'+a+'</div>').join(''):
+    '<div class="notice">Tudo consistente com os dados que você informou.</div>';
+}
+function renderIndicadores(c,t){
+  const hpd=n(S.config.horasPorDia)||8,horasMes=n(S.config.horasTrabalhadas)||hpd*20;
+  const todos=c.recs.concat(c.desps,c.comps);
+  const exatos=todos.filter(x=>x.confianca==='exato').length;
+  const ruido=agg(c.desps.filter(d=>d.papel==='ruido'));
+  const pot=agg(S.alavancas.filter(a=>a.status!=='feita').map(a=>({valor:a.efeito,moeda:'BRL',confianca:'declarado'})));
+  const suf=n(S.config.suficiencia);
+  const kpis=[
+    ['Taxa da hora',t.taxa>0?money(t.taxa)+'/h':'—','Origem: '+t.origem],
+    ['Receita comprometida',c.entradas>0?Math.round(c.compromissos/c.entradas*100)+'%':'—',money(c.compromissos)+' de '+money(c.entradas)],
+    ['Tempo comprometido',t.taxa>0?fmtPeriodo(c.hComp):'—','de uma jornada de '+fmtPeriodo(horasMes)],
+    ['Custo fixo por dia',money(c.compromissos/(diasNoMes()||30)),'em '+diasNoMes()+' dias do mês'],
+    ['Tempo para a suficiência',t.taxa>0&&suf>0?fmtPeriodo(suf/t.taxa):'—','tempo de trabalho para o mínimo'],
+    ['Cobertura da suficiência',suf>0?Math.round(c.entradas/suf*100)+'%':'—',c.abaixo?'Abaixo da linha':'Acima da linha'],
+    ['Potencial em alavancas',money(pot.v),t.taxa>0?fmtPeriodo(pot.v/t.taxa)+' por mês':'—'],
+    ['Peso do ruído',c.compromissos>0?Math.round(ruido.v/c.compromissos*100)+'%':'—',money(ruido.v)+' por mês'],
+    ['Índice de confiança',todos.length?Math.round(exatos/todos.length*100)+'%':'—',exatos+' exatos de '+todos.length+' registros'],
+    ['Registros pendentes',String(c.aRec.pending+c.aFix.pending+c.aComp.pending),'sem cotação declarada'],
+    ['Margem por hora trabalhada',horasMes>0?money(c.margem/horasMes):'—','sua hora efetiva, após compromissos'],
+    ['Dias invisíveis',fmtPeriodo(c.invisiveis*hpd),'horas trabalhadas além das remuneradas']
+  ];
+  $('kpis').innerHTML=kpis.map(k=>'<div class="card"><h3>'+k[0]+'</h3><div class="big">'+k[1]+'</div><div class="small">'+k[2]+'</div></div>').join('');
+  const texto='Com '+money(c.entradas)+' de receita e '+money(c.compromissos)+' de compromissos, '+
+    (c.margem>=0?'sobram ':'faltam ')+money(Math.abs(c.margem))+'. '+
+    (t.taxa>0?'No seu ritmo, isso é '+fmtPeriodo(Math.abs(c.h))+'. ':'')+
+    'As alavancas planejadas somam '+money(pot.v)+' por mês'+(t.taxa>0&&pot.v>0?' ('+fmtPeriodo(pot.v/t.taxa)+')':'')+'. '+
+    (ruido.v>0?'O ruído representa '+Math.round(ruido.v/Math.max(1,c.compromissos)*100)+'% dos compromissos.':'Nenhum ruído registrado.');
+  $('kpiExtra').innerHTML='<div class="notice">'+texto+'</div>';
+}
+function renderAll(){
+  const t=taxaInfo(),c=calc();
+  renderTop(t);renderCalibragem(t);renderBase(c,t);renderIndicadores(c,t);
+  renderTempo(c,t);renderFuturo();renderAlavancas(t);renderFechamento(c,t);
+}
+
+function cargaExemplo(){
+  if(!S.contas.length)S.contas=[{id:uid(),nome:'Conta principal'},{id:uid(),nome:'Cartão'}];
+  const cta=S.contas[0].id,cta2=S.contas[1]?S.contas[1].id:cta;
+  S.config.horasPorDia=8;S.config.diasPorSemana=5;S.config.unidadePeriodo='dia';
+  S.config.horasTrabalhadas=160;S.config.horasRemuneradas=160;
+  S.config.suficiencia=4000;S.config.taxaReferencia='declarada';S.config.zpnMargem=3000;S.config.zpnHoras=100;
+  S.receitas=[{id:uid(),desc:'Venda via ZPN',valor:5000,moeda:'BRL',competencia:S.mes,contaId:cta,
+    confianca:'exato',serveParaTaxa:true,recorrencia:12,exemplo:true}];
+  S.despesas=[
+    {id:uid(),desc:'Aluguel',valor:1500,moeda:'BRL',competencia:S.mes,contaId:cta,confianca:'exato',natureza:'fixo',papel:'sobrevivencia',recorrencia:12,exemplo:true},
+    {id:uid(),desc:'Internet',valor:120,moeda:'BRL',competencia:S.mes,contaId:cta,confianca:'exato',natureza:'recorrente',papel:'manutencao',recorrencia:12,exemplo:true},
+    {id:uid(),desc:'Assinatura esquecida',valor:60,moeda:'BRL',competencia:S.mes,contaId:cta2,confianca:'declarado',natureza:'recorrente',papel:'ruido',recorrencia:6,exemplo:true}
+  ];
+  S.compromissos=[{id:uid(),desc:'Renovação do seguro',valor:1380,faixa:[1300,1450],moeda:'BRL',
+    dataPrevista:'2027-03-10',contaId:cta,confianca:'palpite',decididoEm:S.mes,recorrencia:12,exemplo:true}];
+  S.cotacoes.PLN={valor:1.55,data:S.mes+'-14',confianca:'declarado'};
+  const alvo=S.despesas[2].id;
+  S.alavancas=[{id:uid(),desc:'Cancelar assinatura esquecida',despesaId:alvo,efeito:60,esforco:5,status:'planejada',exemplo:true}];
+  save();
+}
+function limparExemplo(){
+  for(const k of ['receitas','despesas','compromissos','alavancas'])S[k]=S[k].filter(x=>!x.exemplo);
+  save();
+}
+function exportar(){
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='zkompas-'+S.mes+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+document.addEventListener('click',e=>{
+  const nav=e.target.closest('[data-painel]');
+  if(nav){show(nav.dataset.painel);return;}
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const act=b.dataset.act,id=b.dataset.id;
+  if(act==='muda-mes')return;
+  if(act==='tema'){document.body.classList.toggle('light');return;}
+  if(act==='carga-exemplo'){cargaExemplo();return;}
+  if(act==='limpar-exemplo'){limparExemplo();return;}
+  if(act==='exportar'){exportar();return;}
+  if(act==='importar'){$('importFile').click();return;}
+  if(act==='save-cfg'){
+    S.config.horasPorDia=n($('cfg-horasPorDia').value);
+    S.config.diasPorSemana=n($('cfg-diasPorSemana').value);
+    S.config.unidadePeriodo=$('cfg-unidadePeriodo').value;
+    S.config.horasTrabalhadas=n($('cfg-horasTrabalhadas').value);
+    S.config.horasRemuneradas=n($('cfg-horasRemuneradas').value);
+    S.config.suficiencia=n($('cfg-suficiencia').value);
+    S.config.zpnMargem=n($('cfg-zpnMargem').value);
+    S.config.zpnHoras=n($('cfg-zpnHoras').value);
+    S.config.taxaReferencia=$('cfg-taxaReferencia').value;save();return;
+  }
+  if(act==='add-conta'){const v=$('cta-nome').value.trim();if(!v)return;
+    S.contas.push({id:uid(),nome:v});$('cta-nome').value='';save();return;}
+  if(act==='del-conta'){if(confirm('Remover esta conta?')){S.contas=S.contas.filter(x=>x.id!==id);save();}return;}
+  if(act==='save-cot'){for(const m of ['USD','EUR','PLN']){
+    S.cotacoes[m]={valor:n($( 'cot-'+m).value),data:$('cot-'+m+'-data').value,confianca:$('cot-'+m+'-conf').value};}
+    save();return;}
+  if(act==='add-rec'){
+    const desc=$('rec-desc').value.trim(),valor=n($('rec-valor').value);if(!desc||!valor)return;
+    S.receitas.push({id:uid(),desc,valor,moeda:$('rec-moeda').value,competencia:$('rec-mes').value||S.mes,
+      contaId:$('rec-conta').value,confianca:$('rec-conf').value,serveParaTaxa:$('rec-taxa').checked,
+      recorrencia:n($('rec-recorrencia').value)});
+    $('rec-desc').value='';$('rec-valor').value='';save();return;
+  }
+  if(act==='add-des'){
+    const desc=$('des-desc').value.trim(),valor=n($('des-valor').value);if(!desc||!valor)return;
+    S.despesas.push({id:uid(),desc,valor,moeda:$('des-moeda').value,competencia:$('des-mes').value||S.mes,
+      contaId:$('des-conta').value,confianca:$('des-conf').value,natureza:$('des-nat').value,
+      papel:$('des-papel').value,recorrencia:n($('des-recorrencia').value)});
+    $('des-desc').value='';$('des-valor').value='';save();return;
+  }
+  if(act==='add-comp'){
+    const desc=$('comp-desc').value.trim(),valor=n($('comp-valor').value);if(!desc||!valor)return;
+    const a=n($('comp-min').value),b=n($('comp-max').value);
+    S.compromissos.push({id:uid(),desc,valor,faixa:(a>0&&b>0)?[a,b]:null,moeda:$('comp-moeda').value,
+      contaId:$('comp-conta').value,dataPrevista:$('comp-data').value,confianca:$('comp-conf').value,
+      decididoEm:S.mes,recorrencia:n($('comp-recorrencia').value)});
+    $('comp-desc').value='';$('comp-valor').value='';$('comp-min').value='';$('comp-max').value='';save();return;
+  }
+  if(act==='alv-ruido'){
+    const d=S.despesas.find(x=>x.id===id);if(!d)return;
+    S.alavancas.push({id:uid(),desc:'Cancelar ou reduzir '+d.desc,despesaId:d.id,
+      efeito:n(d.valor),esforco:15,status:'planejada'});
+    save();return;
+  }
+  if(act==='add-alv'){
+    const desc=$('alv-desc').value.trim(),efeito=n($('alv-efeito').value),esforco=n($('alv-esforco').value);
+    if(!desc||!efeito)return;
+    S.alavancas.push({id:uid(),desc,despesaId:$('alv-desp').value,efeito,esforco,status:'planejada'});
+    $('alv-desc').value='';$('alv-efeito').value='';save();return;
+  }
+  if(act==='done-alv'||act==='undo-alv'){
+    const a=S.alavancas.find(x=>x.id===id);if(!a)return;
+    if(act==='done-alv'){a.status='feita';a.feitaEm=S.mes;
+      const d=S.despesas.find(x=>x.id===a.despesaId);if(d)d.encerradaEm=S.mes;}
+    else{a.status='planejada';a.feitaEm=null;const d=S.despesas.find(x=>x.id===a.despesaId);if(d)d.encerradaEm=null;}
+    save();return;
+  }
+  if(act==='del-rec'||act==='del-des'||act==='del-comp'||act==='del-alv'){
+    const map={'del-rec':'receitas','del-des':'despesas','del-comp':'compromissos','del-alv':'alavancas'};
+    if(confirm('Remover este registro?')){S[map[act]]=S[map[act]].filter(x=>x.id!==id);save();}return;
+  }
+  if(act==='rascunho'){
+    const c=calc();if(c.margem>=0)return;
+    S.receitas.push({id:uid(),desc:'Rascunho — cobrir déficit',valor:Math.round(-c.margem*100)/100,
+      moeda:'BRL',competencia:S.mes,contaId:'',confianca:'palpite',serveParaTaxa:false,recorrencia:0,rascunho:true});
+    save();return;
+  }
+});
+$('mes').addEventListener('change',e=>{if(/^\d{4}-\d{2}$/.test(e.target.value)){S.mes=e.target.value;save();}});
+$('importFile').addEventListener('change',async e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  try{const j=JSON.parse(await f.text());if(j.version!==1)throw new Error('versão');
+    S=Object.assign({},blank(),j,{config:Object.assign({},blank().config,j.config||{}),
+      cotacoes:Object.assign({},blank().cotacoes,j.cotacoes||{})});save();}
+  catch(err){alert('Arquivo inválido.');}e.target.value='';
+});
+show('base');renderAll();
+</script>
+<script>
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  if (!(location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) return;
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { scope: './' })
+      .catch(function (e) { console.warn('PWA: service worker indisponível', e); });
+  });
+})();
+</script>
+</body>
+</html>

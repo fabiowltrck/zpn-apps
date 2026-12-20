@@ -1,0 +1,35 @@
+{
+  "id": "./",
+  "name": "Z Playbook — Estratégia visual",
+  "short_name": "Playbook",
+  "description": "Z Playbook v1.0.4 — ferramenta de uso geral para organizar território, rotina, carteira e indicadores.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone"
+  ],
+  "background_color": "#0f1c18",
+  "theme_color": "#0f1c18",
+  "icons": [
+    {
+      "src": "./icons/zplaybook-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/zplaybook-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/zplaybook-128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <link rel="manifest" href="./manifest.webmanifest">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Z Playbook — materialização visual da estratégia</title>
+<link rel="stylesheet" href="vendor/fonts/inter.css">
+<link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+<style>
+:root{
+ --bg:#070707;--surface:#111;--surface2:#151515;--line:#262626;
+ --text:#f8f9fa;--muted:#9b9b9b;--dim:#6f6f6f;--r:14px;
+ --gold:#d4af37;--red:#c8102e;--shadow:0 6px 24px rgba(0,0,0,.25);
+}
+body.light{--bg:#f4f4f4;--surface:#fff;--surface2:#ececec;--line:#d8d8d8;
+ --text:#111;--muted:#555;--dim:#888;--shadow:0 6px 24px rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
+ font-family:Inter,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:#fff;color:#000}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0a0a0a}
+::-webkit-scrollbar-thumb{background:#333;border-radius:10px;border:2px solid #0a0a0a}
+button,input,select,textarea{font-family:inherit}
+.app{display:flex;min-height:100vh}
+.side{width:214px;flex-shrink:0;position:sticky;top:0;height:100vh;
+ background:linear-gradient(180deg,#0b0b0b,#050505);border-right:1px solid var(--line);
+ padding:22px 14px;display:flex;flex-direction:column;gap:16px;z-index:20}
+body.light .side{background:linear-gradient(180deg,#fff,#e9e9e9)}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 6px}
+.brand img{width:40px;height:40px;display:block}
+.brand b{display:block;font-size:12px;letter-spacing:.12em}
+.brand small{display:block;color:var(--muted);font-size:9px;margin-top:3px}
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav button{all:unset;cursor:pointer;padding:9px 11px;border-radius:8px;color:var(--muted);
+ display:flex;gap:10px;align-items:center;font-size:11px;letter-spacing:.02em;position:relative;transition:.18s}
+.nav button i{width:16px;text-align:center;font-size:12px}
+.nav button:hover{background:var(--surface2);color:var(--text)}
+.nav button.active{background:var(--surface2);color:var(--text);font-weight:700}
+.nav button.active:before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--text)}
+.side-foot{margin-top:auto;padding:12px 8px;border-top:1px solid var(--line);color:var(--dim);font-size:10px;line-height:1.6}
+.main{flex:1;min-width:0;padding:0 30px 48px}
+.topbar{position:sticky;top:0;z-index:15;display:flex;align-items:center;justify-content:space-between;
+ gap:14px;padding:16px 0 14px;background:var(--bg);
+ border-bottom:1px solid var(--line);flex-wrap:wrap;box-shadow:0 4px 10px rgba(0,0,0,.22)}
+body.light .topbar{background:var(--bg);box-shadow:0 4px 10px rgba(0,0,0,.06)}
+.top-left,.top-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.view{display:none;padding-top:20px;animation:fade .16s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.pagehead{margin-bottom:16px}
+.pagehead h1{font-size:22px;margin:0 0 5px;letter-spacing:-.02em}
+.pagehead p{margin:0;color:var(--muted);font-size:12px;max-width:820px;line-height:1.6}
+.trajbox{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);
+ padding:18px 22px;margin-bottom:14px;box-shadow:var(--shadow)}
+.trajbox .lbl{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.traj{display:flex;align-items:center;gap:10px;margin:10px 0 4px;flex-wrap:wrap}
+.node{padding:7px 12px;border:1px solid var(--text);border-radius:999px;font-size:12px;font-weight:700}
+.node.concluido{border-color:var(--gold);color:var(--gold)}
+.node.vazio{border-style:dashed;border-color:var(--muted);color:var(--muted);font-weight:400}
+.traj .line{height:1px;background:var(--line);flex:1;min-width:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.card.st-vazio{border-style:dashed}
+.card.st-atencao{border-color:var(--red)}
+.card.st-concluido{border-color:var(--gold)}
+.card h3{margin:0 0 4px;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:700}
+.coll-head{display:flex;align-items:center;gap:8px}
+.coll-head h3{flex:1;margin:0}
+.coll-count{font-size:9px;color:var(--dim);letter-spacing:.04em;white-space:nowrap}
+.coll-toggle{width:24px;height:24px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;flex-shrink:0}
+.coll-form-wrap{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.coll-form-wrap[hidden]{display:none}
+.card .big{font-size:21px;font-weight:800;letter-spacing:-.03em;margin:6px 0;font-variant-numeric:tabular-nums}
+.card .small{font-size:11px;color:var(--muted);line-height:1.6;font-variant-numeric:tabular-nums}
+.pill{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:var(--surface2);
+ border:1px solid var(--line);font-size:9px;letter-spacing:.08em;text-transform:uppercase;
+ color:var(--muted);font-weight:800;margin-right:4px;white-space:nowrap}
+.pill.ativo{background:var(--text);color:var(--bg);border-color:var(--text)}
+.pill.vazio{border-style:dashed;background:transparent;color:var(--dim)}
+.pill.atencao{border-color:var(--red);color:var(--red);background:transparent}
+.pill.concluido{border-color:var(--gold);color:var(--gold);background:transparent}
+.btn{border:1px solid var(--line);background:var(--surface2);color:var(--text);padding:8px 12px;
+ border-radius:8px;cursor:pointer;font-weight:700;font-size:10px;letter-spacing:.03em;transition:.16s}
+.btn:hover{background:#252525;border-color:#666}
+body.light .btn:hover{background:#ddd}
+.btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn.primary:hover{opacity:.85}
+.btn.sm{padding:4px 8px;font-size:9px}
+.btn.danger{color:var(--muted)}
+.btn.danger:hover{color:var(--text);border-color:#888}
+input[type=text],input[type=number],input[type=date],input[type=month],select,textarea{
+ padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);
+ color:var(--text);outline:none;font-size:11px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:#888;box-shadow:0 0 0 2px rgba(255,255,255,.07)}
+label.f{display:block;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:9px;align-items:end}
+.form-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px}
+.check{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--muted)}
+.check input{width:auto;accent-color:var(--text)}
+.tbl-wrap{width:100%;overflow-x:auto;max-width:100%}
+.tbl{width:100%;min-width:max-content;border-collapse:collapse;font-size:11px}
+.tbl th,.tbl td{white-space:nowrap}
+.tbl th{text-align:left;font-size:9px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);
+ padding:7px;border-bottom:1px solid var(--line)}
+.tbl td{padding:8px 7px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.muted{color:var(--muted)}.dim{color:var(--dim)}
+.empty{padding:18px;text-align:center;color:var(--muted);border:1px dashed var(--line);
+ border-radius:10px;background:var(--surface);font-size:11px}
+.notice{padding:11px 13px;border-radius:10px;background:var(--surface);border:1px solid var(--line);
+ color:var(--muted);font-size:11px;line-height:1.7}
+.bar{height:5px;background:#2a2a2a;border-radius:999px;overflow:hidden;margin-top:8px}
+.bar>span{display:block;height:100%;background:var(--text);border-radius:999px}
+.bar.atencao>span{background:var(--red)}
+.bar.concluido>span{background:var(--gold)}
+.kpis-cfg{max-height:330px;overflow:auto}
+.footnote{color:var(--dim);font-size:10px;margin-top:10px;line-height:1.7}
+@media(max-width:900px){.side{width:64px}.brand b,.brand small,.nav button span,.side-foot{display:none}
+ .nav button{justify-content:center}.main{padding:0 14px 40px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="side">
+  <div class="brand"><img src="icons/zplaybook-128.png" alt="Z Playbook">
+   <div><b>Z PLAYBOOK</b><small>a estratégia em execução</small></div></div>
+  <nav class="nav" id="nav">
+   <button data-painel="abertura"><i class="fa-solid fa-table-cells-large"></i><span>Abertura</span></button>
+   <button data-painel="hoje"><i class="fa-solid fa-sun"></i><span>Hoje</span></button>
+   <button data-painel="territorio"><i class="fa-solid fa-map-location-dot"></i><span>Território</span></button>
+   <button data-painel="recursos"><i class="fa-solid fa-gauge-high"></i><span>Recursos</span></button>
+   <button data-painel="carteira"><i class="fa-solid fa-users"></i><span>Carteira</span></button>
+   <button data-painel="estrutura"><i class="fa-solid fa-sitemap"></i><span>Estrutura</span></button>
+   <button data-painel="dpdp"><i class="fa-solid fa-graduation-cap"></i><span>DP&amp;P</span></button>
+   <button data-painel="carreira"><i class="fa-solid fa-chart-line"></i><span>Carreira</span></button>
+  </nav>
+  <div class="side-foot">O molde, não o manual.<br>Dados só neste dispositivo.</div>
+ </aside>
+
+ <main class="main">
+  <header class="topbar">
+   <div class="top-left">
+    <input type="month" id="mes" data-act="muda-mes" title="Mês de referência">
+    <input type="text" id="perfilNome" data-path="perfil.nome" placeholder="Nome do Perfil" style="width:150px">
+    <span class="pill" id="moedaPill">Moeda: —</span>
+   </div>
+   <div class="top-actions">
+    <button class="btn sm" data-act="modelo-branco">Modelo em branco</button>
+    <button class="btn sm" data-act="exportar-modelo">Exportar modelo</button>
+    <button class="btn sm" data-act="exportar-preenchimento">Backup</button>
+    <button class="btn sm" data-act="importar">Importar</button>
+    <button class="btn sm" data-act="tema" title="Alternar tema"><i class="fa-solid fa-circle-half-stroke"></i></button>
+   </div>
+   <input type="file" id="importFile" accept="application/json" hidden>
+  </header>
+
+  <section class="view" id="v-abertura">
+   <div class="pagehead"><h1>Quadro vivo</h1>
+    <p>Onde você está, para onde vai e o que fazer hoje. Tudo o que está tracejado ainda precisa ser preenchido no seu Perfil.</p></div>
+   <div class="trajbox"><div class="lbl">Trajetória</div><div class="traj" id="traj"></div>
+    <div id="trajNota" class="small muted"></div></div>
+   <div class="grid" id="kpiHome"></div>
+   <div class="card"><h3>Metas e limites dos KPIs</h3>
+    <p class="small muted">Preencha só o que fizer sentido. Sem meta, o KPI mostra o valor absoluto — sem comparar.</p>
+    <div class="kpis-cfg" id="kpiCfg" style="margin-top:10px"></div></div>
+  </section>
+
+  <section class="view" id="v-hoje">
+   <div class="pagehead"><h1>Hoje</h1><p>A operação do dia, montada a partir do seu Perfil.</p></div>
+   <div class="grid" id="hojeInfo"></div>
+   <div class="grid" id="kpi-hoje" style="margin-top:14px"></div>
+   <div class="grid" id="coll-hoje"></div>
+  </section>
+
+  <section class="view" id="v-territorio">
+   <div class="pagehead"><h1>Território</h1><p>Regiões, polos e rotação semanal. Nenhum lugar vem pronto.</p></div>
+   <div class="card"><h3>Custo de operação</h3>
+    <div class="form-grid" style="margin-top:10px">
+     <div><label class="f">Rótulo do custo</label><input type="text" data-path="perfil.custo.rotulo" placeholder="Ex.: Orçamento de campo"></div>
+     <div><label class="f">Moeda (opcional)</label><input type="text" data-path="perfil.moeda" placeholder="Ex.: BRL / USD / PLN"></div>
+     <div><label class="f">Teto por dia</label><input type="number" data-path="perfil.custo.tetoDiario" step="0.01"></div>
+     <div><label class="f">Teto por mês</label><input type="number" data-path="perfil.custo.tetoMensal" step="0.01"></div>
+    </div>
+    <div class="form-row"><button class="btn primary" data-act="save-scalars">Salvar</button></div></div>
+   <div class="grid" id="kpi-territorio" style="margin-top:14px"></div>
+   <div class="grid" id="coll-territorio"></div>
+  </section>
+
+  <section class="view" id="v-recursos">
+   <div class="pagehead"><h1>Recursos</h1><p>Horas e custo da operação. Os rótulos dos três grupos são seus; os ids são só estrutura.</p></div>
+   <div class="card"><h3>Jornada e grupos</h3>
+    <div class="form-grid" style="margin-top:10px">
+     <div><label class="f">Jornada total / mês</label><input type="number" data-path="perfil.horas.jornadaTotal" step="0.5"></div>
+     <div><label class="f">Grupo 1 — rótulo</label><input type="text" data-path="perfil.horas.grupos.0.nome"></div>
+     <div><label class="f">Grupo 2 — rótulo</label><input type="text" data-path="perfil.horas.grupos.1.nome"></div>
+     <div><label class="f">Grupo 3 — rótulo</label><input type="text" data-path="perfil.horas.grupos.2.nome"></div>
+    </div>
+    <div class="form-row"><button class="btn primary" data-act="save-scalars">Salvar</button></div>
+    <div class="footnote">Nenhuma moeda vem definida no modelo. Deixe em branco se você não usar valores monetários.</div></div>
+   <div class="grid" id="kpi-recursos" style="margin-top:14px"></div>
+   <div class="grid" id="coll-recursos"></div>
+  </section>
+
+  <section class="view" id="v-carteira">
+   <div class="pagehead"><h1>Carteira</h1><p>Só o que está na carteira é monitorado. Alertas e regras são definidos por você.</p></div>
+   <div class="card"><h3>Prazo de reposição (dias)</h3>
+    <div class="form-grid" style="margin-top:10px"><div><input type="number" data-path="perfil.carteira.prazoReposicao" step="1"></div></div>
+    <div class="form-row"><button class="btn primary" data-act="save-scalars">Salvar</button></div></div>
+   <div class="card"><h3>Alertas em aberto</h3><div id="alertas" style="margin-top:10px"></div></div>
+   <div class="grid" id="kpi-carteira" style="margin-top:14px"></div>
+   <div class="grid" id="coll-carteira"></div>
+  </section>
+
+  <section class="view" id="v-estrutura">
+   <div class="pagehead"><h1>Estrutura</h1><p>Linhas, pontos e clientes. A quantidade de linhas é configurável.</p></div>
+   <div class="card"><h3>Pontuação</h3>
+    <div class="form-grid" style="margin-top:10px">
+     <div><label class="f">Pontos organizacionais</label><input type="number" data-path="perfil.estrutura.pontos" step="1"></div>
+     <div><label class="f">Meta organizacional</label><input type="number" data-path="perfil.estrutura.metaOrganizacional" step="1"></div>
+    </div>
+    <div class="form-row"><button class="btn primary" data-act="save-scalars">Salvar</button></div></div>
+   <div class="grid" id="kpi-estrutura" style="margin-top:14px"></div>
+   <div class="grid" id="coll-estrutura"></div>
+  </section>
+
+  <section class="view" id="v-dpdp">
+   <div class="pagehead"><h1>DP&amp;P</h1><p>Desenvolvimento pessoal e profissional. Trilha, rotina, marcos e vocabulário — preenchidos por você.</p></div>
+   <div class="card"><h3>Meta de longo prazo</h3>
+    <div class="form-grid" style="margin-top:10px">
+     <div><label class="f">Rótulo do lastro</label><input type="text" data-path="perfil.metas.rotuloLastro" placeholder="Ex.: Lastro em moeda forte"></div>
+     <div><label class="f">Acumulado</label><input type="number" data-path="perfil.metas.lastroAtual" step="0.01"></div>
+     <div><label class="f">Meta</label><input type="number" data-path="perfil.metas.lastroMeta" step="0.01"></div>
+    </div>
+    <div class="form-row"><button class="btn primary" data-act="save-scalars">Salvar</button></div></div>
+   <div class="grid" id="kpi-dpdp" style="margin-top:14px"></div>
+   <div class="grid" id="coll-dpdp"></div>
+  </section>
+
+  <section class="view" id="v-carreira">
+   <div class="pagehead"><h1>Carreira</h1><p>O para quê de toda a estratégia. Seu degrau atual, o próximo e a evolução registrada.</p></div>
+   <div class="card"><h3>Degrau atual — onde você está</h3>
+    <p class="small muted">O nível já conquistado. Em cada requisito, <b>atual</b> é o valor de hoje e <b>meta</b> é o que era exigido.</p>
+    <div class="form-grid" style="margin-top:10px">
+     <div style="grid-column:1/-1"><label class="f">Nome do degrau atual</label><input type="text" data-path="perfil.carreira.degrauAtual" placeholder="Você escreve o nome"></div>
+     <div><label class="f">Data em que foi atingido</label><input type="date" data-path="perfil.carreira.degrauAtualData"></div>
+    </div>
+    <div class="form-row"><button class="btn primary" data-act="save-scalars">Salvar degrau atual</button></div></div>
+
+   <div class="card"><h3>Próximo degrau — onde você quer chegar</h3>
+    <p class="small muted">O nível seguinte. A <b>distância</b> do KPI é a média entre <b>atual</b> e <b>meta</b> dos requisitos do próximo degrau.</p>
+    <div class="form-grid" style="margin-top:10px">
+     <div style="grid-column:1/-1"><label class="f">Nome do próximo degrau</label><input type="text" data-path="perfil.carreira.proximo.nome" placeholder="Você escreve o nome"></div>
+     <div><label class="f">Prazo desejado</label><input type="date" data-path="perfil.carreira.proximo.prazo"></div>
+     <div><label class="f">Moeda (opcional)</label><input type="text" data-path="perfil.moeda" placeholder="Ex.: BRL / USD / PLN"></div>
+    </div>
+    <div class="form-row"><button class="btn primary" data-act="save-scalars">Salvar próximo degrau</button></div>
+    <div class="footnote">Nenhuma moeda vem preenchida. Se você não usar valores monetários, deixe em branco.</div></div>
+
+   <div class="card"><h3>Requisitos</h3>
+    <p class="small muted">Cada linha é uma condição do degrau. <b>Unidade</b> é livre: pontos, clientes, linhas ou a moeda que você definiu. <b>Atual</b> = onde você está. <b>Meta</b> = o valor a atingir.</p></div>
+   <div class="grid" id="coll-carreira"></div>
+   <div class="card"><h3>Leitura dos requisitos</h3><div id="requisitosLeitura" style="margin-top:10px"></div></div>
+   <div class="grid" id="kpi-carreira" style="margin-top:14px"></div>
+   <div class="card"><h3>Próximo passo</h3><div id="proximoPasso" class="notice" style="margin-top:10px"></div></div>
+   <div class="card"><h3>Como a Carreira se conecta</h3>
+    <div class="small muted" id="conexoes" style="margin-top:10px;line-height:1.8"></div></div>
+  </section>
+ </main>
+</div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const KEY='zplaybook_v1';
+const uid=()=>Math.random().toString(36).slice(2,9);
+const SIMB={BRL:'R$',USD:'US$',EUR:'€',PLN:'zł'};
+const DIAS=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
+const ESTADOS=['vazio','ativo','atenção','concluído'];
+
+function blank(){
+ return {version:1,mes:new Date().toISOString().slice(0,7),
+  perfil:{
+   nome:'',moeda:'',
+   horas:{jornadaTotal:null,grupos:[{id:'campo',nome:''},{id:'sistema',nome:''},{id:'dpdp',nome:''}],blocos:[]},
+   custo:{rotulo:'',tetoDiario:null,tetoMensal:null,categorias:[]},
+   territorio:{regioes:[],polos:[],rotacao:[]},
+   carteira:{prazoReposicao:null,categorias:[],regras:[]},
+   estrutura:{pontos:null,metaOrganizacional:null,linhas:[],multiplicadores:[]},
+   dpdp:{trilha:[],rotina:[],marcos:[],vocabulario:{usar:[],evitar:[]},reflexoes:[]},
+   carreira:{degrauAtual:'',degrauAtualData:'',requisitosAtual:[],
+    proximo:{nome:'',prazo:'',requisitos:[]},evolucao:[]},
+   metas:{rotuloLastro:'',lastroAtual:null,lastroMeta:null},
+   kpis:{}
+  },
+  registros:{sessoes:[],contatos:[],lancamentosCusto:[],migracoes:[]}
+ };
+}
+function load(){
+ try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.version===1){
+  const b=blank();return Object.assign({},b,j,{perfil:Object.assign({},b.perfil,j.perfil||{}),
+   registros:Object.assign({},b.registros,j.registros||{})});
+ }}catch(e){}return blank();
+}
+let S=load(), editing=null;
+function save(){localStorage.setItem(KEY,JSON.stringify(S));renderAll();}
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function n(x){return Number(x)||0;}
+function fmt(x,d){if(x==null||x==='')return '—';const v=Number(x);if(!isFinite(v))return '—';
+ return v.toLocaleString('pt-BR',{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d});}
+function getPath(o,p){return p.split('.').reduce((a,k)=>a==null?undefined:a[k],o);}
+function setPath(o,p,v){const a=p.split('.');let c=o;
+ for(let i=0;i<a.length-1;i++){if(typeof c[a[i]]!=='object'||c[a[i]]===null)c[a[i]]={};c=c[a[i]];}
+ c[a[a.length-1]]=v;}
+function coll(p){let v=getPath(S,p);if(!Array.isArray(v)){v=[];setPath(S,p,v);}return v;}
+function inMes(x,f){return String(x[f]||'').slice(0,7)===S.mes;}
+function slug(p){return p.replace(/\./g,'-');}
+function kcfg(id){let c=S.perfil.kpis[id];if(!c||typeof c!=='object'){c={meta:null,limite:null,direcao:'acima'};S.perfil.kpis[id]=c;}return c;}
+function moedaSim(){return SIMB[S.perfil.moeda]||(S.perfil.moeda||'—');}
+function money(x){const s=moedaSim();return s==='—'?fmt(x)+' (moeda?)':s+' '+fmt(x);}
+
+/* ---------- esquemas genéricos ---------- */
+const F={
+ txt:(k,l)=>({k,l,t:'text'}), num:(k,l)=>({k,l,t:'number'}), date:(k,l)=>({k,l,t:'date'}),
+ area:(k,l)=>({k,l,t:'textarea'}), bool:(k,l)=>({k,l,t:'checkbox'}),
+ sel:(k,l,o)=>({k,l,t:'select',opts:o}),
+ ref:(k,l,p,lb)=>({k,l,t:'ref',ref:p,label:lb||'nome'})
+};
+const SCHEMA={
+ 'perfil.territorio.regioes':{title:'Regiões / eixos',fields:[F.txt('nome','Nome'),F.txt('tipo','Tipo'),F.area('obs','Observação')]},
+ 'perfil.territorio.polos':{title:'Polos',fields:[F.ref('regiaoId','Região','perfil.territorio.regioes'),F.txt('nome','Nome'),F.area('obs','Observação')]},
+ 'perfil.territorio.rotacao':{title:'Rotação semanal',fields:[F.sel('dia','Dia',DIAS),F.ref('poloManha','Polo manhã','perfil.territorio.polos'),F.txt('janelaManha','Janela manhã'),F.ref('poloTarde','Polo tarde','perfil.territorio.polos'),F.txt('janelaTarde','Janela tarde')]},
+ 'perfil.horas.blocos':{title:'Blocos de horas',fields:[F.txt('nome','Nome'),F.ref('grupoId','Grupo','perfil.horas.grupos'),F.num('horas','Horas')]},
+ 'perfil.custo.categorias':{title:'Categorias de custo',fields:[F.txt('nome','Nome')]},
+ 'registros.lancamentosCusto':{title:'Lançamentos de custo',fields:[F.date('data','Data'),F.num('valor','Valor'),F.ref('categoriaId','Categoria','perfil.custo.categorias'),F.txt('descricao','Descrição')]},
+ 'perfil.carteira.categorias':{title:'Categorias da carteira',fields:[F.txt('nome','Nome'),F.area('descricao','Descrição')]},
+ 'perfil.carteira.regras':{title:'Regras de alerta',fields:[F.ref('categoriaId','Categoria','perfil.carteira.categorias'),F.sel('tipo','Tipo',['data','pontuacao']),F.num('dia','Dia limite'),F.num('diaFatal','Dia crítico'),F.num('ponto','Pontuação mínima'),F.sel('severidade','Severidade',['amarelo','vermelho']),F.area('script','Script')]},
+ 'registros.contatos':{title:'Contatos da carteira',fields:[F.txt('nome','Nome'),F.ref('categoriaId','Categoria','perfil.carteira.categorias'),F.date('dataReferencia','Data referência'),F.num('durabilidade','Durabilidade (dias)'),F.num('pontuacao','Pontuação'),F.ref('linhaId','Linha','perfil.estrutura.linhas'),F.area('obs','Observação')]},
+ 'registros.migracoes':{title:'Migrações',fields:[F.ref('contatoId','Contato','registros.contatos'),F.ref('de','De','perfil.carteira.categorias'),F.ref('para','Para','perfil.carteira.categorias'),F.date('data','Data')]},
+ 'perfil.estrutura.linhas':{title:'Linhas',fields:[F.txt('nome','Nome'),F.num('metaPontos','Meta de pontos'),F.num('metaClientes','Meta de clientes'),F.bool('ativo','Ativa')]},
+ 'perfil.estrutura.multiplicadores':{title:'Multiplicadores',fields:[F.txt('nome','Nome'),F.num('percentual','Percentual')]},
+ 'perfil.dpdp.trilha':{title:'Trilha de desenvolvimento',fields:[F.txt('nome','Estágio'),F.sel('estado','Estado',ESTADOS)]},
+ 'perfil.dpdp.rotina':{title:'Rotina de estudo',fields:[F.txt('nome','Atividade'),F.txt('frequencia','Frequência'),F.num('duracaoMin','Duração (min)')]},
+ 'perfil.dpdp.marcos':{title:'Marcos e eventos',fields:[F.txt('nome','Nome'),F.date('data','Data'),F.sel('estado','Estado',ESTADOS)]},
+ 'perfil.dpdp.vocabulario.usar':{title:'Vocabulário — usar',fields:[F.txt('termo','Termo')]},
+ 'perfil.dpdp.vocabulario.evitar':{title:'Vocabulário — evitar',fields:[F.txt('termo','Termo')]},
+ 'perfil.dpdp.reflexoes':{title:'Reflexão → ação',fields:[F.date('data','Data'),F.area('aprendi','O que aprendi'),F.bool('aplicar','Aplicar hoje'),F.txt('acao','Ação')]},
+ 'perfil.carreira.requisitosAtual':{title:'Requisitos do degrau atual (já cumpridos)',fields:[F.txt('nome','Requisito'),F.num('atual','Atual'),F.num('meta','Meta exigida'),F.txt('unidade','Unidade (livre)')]},
+ 'perfil.carreira.proximo.requisitos':{title:'Requisitos do próximo degrau (a cumprir)',fields:[F.txt('nome','Requisito'),F.num('atual','Atual'),F.num('meta','Meta a atingir'),F.txt('unidade','Unidade (livre)')]},
+ 'perfil.carreira.evolucao':{title:'Evolução registrada',fields:[F.date('data','Data'),F.area('descricao','Descrição'),F.txt('evidencia','Evidência')]},
+ 'registros.sessoes':{title:'Sessões',fields:[F.date('data','Data'),F.ref('poloId','Polo','perfil.territorio.polos'),F.ref('blocoId','Bloco','perfil.horas.blocos'),F.num('horas','Horas'),F.txt('janela','Janela'),F.num('contatos','Contatos'),F.num('custo','Custo')]}
+};
+const PANEL_COLLS={
+ hoje:['registros.sessoes','registros.contatos'],
+ territorio:['perfil.territorio.regioes','perfil.territorio.polos','perfil.territorio.rotacao'],
+ recursos:['perfil.horas.blocos','perfil.custo.categorias','registros.lancamentosCusto'],
+ carteira:['perfil.carteira.categorias','perfil.carteira.regras','registros.contatos','registros.migracoes'],
+ estrutura:['perfil.estrutura.linhas','perfil.estrutura.multiplicadores'],
+ dpdp:['perfil.dpdp.trilha','perfil.dpdp.rotina','perfil.dpdp.marcos','perfil.dpdp.vocabulario.usar','perfil.dpdp.vocabulario.evitar','perfil.dpdp.reflexoes'],
+ carreira:['perfil.carreira.requisitosAtual','perfil.carreira.proximo.requisitos','perfil.carreira.evolucao']
+};
+const KPI_FAMILIAS={
+ 'Execução':['janelas','sessoes','contatos'],
+ 'Tempo':['horasCampo','horasSistema','horasDpdp'],
+ 'Custo & Território':['custo','polos','cobertura'],
+ 'Carteira':['carteira','alertas','migracoes'],
+ 'Estrutura':['linhas','clientesLinha','pontos'],
+ 'DP&P & Meta':['trilha','marcos','lastro'],
+ 'Carreira':['degrau','distancia']
+};
+const KPI_NOMES={
+ janelas:'Janelas cumpridas',sessoes:'Sessões de campo',contatos:'Contatos novos',
+ horasCampo:'Horas de campo',horasSistema:'Horas de sistema',horasDpdp:'Horas de DP&P',
+ custo:'Custo de operação',polos:'Polos ativos',cobertura:'Cobertura da rotação',
+ carteira:'Carteira monitorada',alertas:'Alertas',migracoes:'Migrações de consumo',
+ linhas:'Linhas ativas',clientesLinha:'Clientes por linha',pontos:'Pontos organizacionais',
+ trilha:'Trilha percorrida',marcos:'Marcos concluídos',lastro:'Lastro acumulado',
+ degrau:'Degrau atual',distancia:'Distância para o próximo'
+};
+
+/* ---------- campos genéricos ---------- */
+function opcoes(f){
+ if(f.t==='select')return (f.opts||[]).map(o=>'<option value="'+esc(o)+'">'+esc(o)+'</option>').join('');
+ const arr=coll(f.ref);
+ return '<option value="">—</option>'+arr.map(x=>'<option value="'+esc(x.id)+'">'+esc(x[f.label]||'')+'</option>').join('');
+}
+function fieldHTML(f,valor){
+ const id='f-'+f.k, v=valor==null?'':valor;
+ let input;
+ if(f.t==='textarea')input='<textarea name="'+id+'" rows="2">'+esc(v)+'</textarea>';
+ else if(f.t==='select')input='<select name="'+id+'">'+opcoes(f)+'</select>';
+ else if(f.t==='ref')input='<select name="'+id+'">'+opcoes(f)+'</select>';
+ else if(f.t==='checkbox')input='<input type="checkbox" name="'+id+'"'+(v===true?' checked':'')+'>';
+ else input='<input type="'+(f.t==='number'?'number':f.t==='date'?'date':'text')+'" name="'+id+'" value="'+esc(v)+'"'+(f.t==='number'?' step="any"':'')+'>';
+ return '<div><label class="f">'+esc(f.l)+'</label>'+input+'</div>';
+}
+function valorCelula(f,r){
+ if(f.t==='bool'||f.t==='checkbox')return r[f.k]?'✓':'—';
+ if(!r[f.k]&&r[f.k]!==0)return '<span class="dim">—</span>';
+ if(f.t==='ref'){const arr=coll(f.ref),x=arr.find(y=>y.id===r[f.k]);return esc(x?x[f.label]:'—');}
+ if(f.t==='number')return fmt(r[f.k]);
+ const s=String(r[f.k]);return esc(s.length>34?s.slice(0,34)+'…':s);
+}
+function collCard(path,panel){
+ const sc=SCHEMA[path],s=slug(path)+'-'+panel;
+ return '<div class="card"><div class="coll-head"><h3>'+esc(sc.title)+'</h3>'+
+  '<span class="coll-count" id="count-'+s+'"></span>'+
+  '<button type="button" class="btn sm coll-toggle" data-act="coll-toggle" data-path="'+path+'" aria-expanded="false" title="Abrir formulário"><i class="fa-solid fa-plus"></i></button></div>'+
+  '<div class="coll-form-wrap" id="wrap-'+s+'" hidden>'+
+  '<div class="form-grid" id="form-'+s+'">'+sc.fields.map(f=>fieldHTML(f,'')).join('')+'</div>'+
+  '<div class="form-row"><button class="btn primary" data-act="coll-add" data-path="'+path+'">Adicionar</button>'+
+  '<button type="button" class="btn sm" data-act="coll-cancel" data-path="'+path+'">Cancelar</button></div></div>'+
+  '<div id="list-'+s+'" style="margin-top:11px"></div></div>';
+}
+function renderColl(path,panel){
+ const s=slug(path)+'-'+panel,el=$('list-'+s);if(!el)return;
+ const sc=SCHEMA[path],arr=coll(path),ct=$('count-'+s);
+ if(ct)ct.textContent=arr.length+(arr.length===1?' item':' itens');
+ if(!arr.length){el.innerHTML='<div class="empty">Nenhum registro. Use + para adicionar.</div>';return;}
+ el.innerHTML='<div class="tbl-wrap"><table class="tbl"><tr>'+sc.fields.map(f=>'<th>'+esc(f.l)+'</th>').join('')+'<th></th></tr>'+
+  arr.map(r=>'<tr>'+sc.fields.map(f=>'<td>'+valorCelula(f,r)+'</td>').join('')+
+   '<td><button class="btn sm" data-act="coll-edit" data-path="'+path+'" data-id="'+esc(r.id)+'">editar</button> '+
+   '<button class="btn sm danger" data-act="coll-del" data-path="'+path+'" data-id="'+esc(r.id)+'">×</button></td></tr>').join('')+'</table></div>';
+}
+function lerForm(path,form){
+ const sc=SCHEMA[path],o={};
+ sc.fields.forEach(f=>{const el=form.querySelector('[name="f-'+f.k+'"]');
+  if(f.t==='checkbox')o[f.k]=!!(el&&el.checked);
+  else if(f.t==='number')o[f.k]=el&&el.value!==''?n(el.value):null;
+  else o[f.k]=el?el.value:'';});
+ return o;
+}
+
+/* ---------- alertas ---------- */
+function alertas(){
+ const hoje=new Date(),dia=hoje.getDate(),det=[];let v=0,a=0;
+ const prazo=n(S.perfil.carteira.prazoReposicao);
+ for(const c of coll('registros.contatos')){
+  for(const r of coll('perfil.carteira.regras')){
+   if(r.categoriaId&&r.categoriaId!==c.categoriaId)continue;
+   let hit=null;
+   if(r.tipo==='data'&&c.dataReferencia&&c.durabilidade){
+    const d=new Date(c.dataReferencia+'T12:00:00');
+    d.setDate(d.getDate()+n(c.durabilidade)-prazo);
+    if(d<=hoje)hit='reposição';
+   }
+   if(r.tipo==='pontuacao'){
+    if(n(r.dia)>0&&dia>n(r.dia)&&n(c.pontuacao)<n(r.ponto))hit='hábito';
+    if(n(r.diaFatal)>0&&dia>n(r.diaFatal)&&n(c.pontuacao)===0)hit='inatividade';
+   }
+   if(hit){const vermelho=r.severidade==='vermelho';vermelho?v++:a++;
+    det.push({nome:c.nome,tipo:hit,sev:vermelho?'vermelho':'amarelo',script:r.script||''});}
+  }
+ }
+ return {v,a,det};
+}
+
+/* ---------- KPIs ---------- */
+function kpiValues(){
+ const mes=S.mes, sess=coll('registros.sessoes').filter(x=>inMes(x,'data'));
+ const cont=coll('registros.contatos').filter(x=>inMes(x,'dataReferencia')||inMes(x,'data'));
+ const custos=coll('registros.lancamentosCusto').filter(x=>inMes(x,'data'));
+ const migr=coll('registros.migracoes').filter(x=>inMes(x,'data'));
+ const blocos=coll('perfil.horas.blocos'),grupos=coll('perfil.horas.grupos');
+ const grupo=b=>{const x=blocos.find(y=>y.id===b);return x?x.grupoId:null;};
+ const somaH=g=>sess.filter(s=>grupo(s.blocoId)===g).reduce((t,s)=>t+n(s.horas),0);
+ const projeto=coll('perfil.estrutura.linhas'),linhasAtivas=projeto.filter(l=>l.ativo!==false).length;
+ const cliPorLinha=projeto.length?Math.min.apply(null,projeto.map(l=>{
+   const meta=n(l.metaClientes);const qtd=coll('registros.contatos').filter(c=>c.linhaId===l.id).length;
+   return meta>0?qtd/meta*100:(qtd>0?100:null);}).filter(x=>x!=null)):null;
+ const rot=coll('perfil.territorio.rotacao'),feitas=new Set(sess.map(s=>s.rotacaoId).filter(Boolean));
+ const cobertura=rot.length?feitas.size/rot.length*100:null;
+ const tri=coll('perfil.dpdp.trilha'),trilha=tri.length?tri.filter(t=>t.estado==='concluído').length/tri.length*100:null;
+ const marcos=coll('perfil.dpdp.marcos').filter(m=>m.estado==='concluído'&&inMes(m,'data')).length;
+ const reqs=coll('perfil.carreira.proximo.requisitos').filter(r=>n(r.meta)>0);
+ const dist=reqs.length?reqs.reduce((t,r)=>t+n(r.atual)/n(r.meta)*100,0)/reqs.length:null;
+ const al=alertas();
+ const todos=coll('registros.contatos'),polos=coll('perfil.territorio.polos');
+ const totCusto=custos.reduce((t,c)=>t+n(c.valor),0);
+ const soma=g=>sess.length?somaH(g):null;
+ const V={
+  janelas:{v:sess.length?sess.filter(s=>s.janela).length:null},
+  sessoes:{v:sess.length?sess.length:null},
+  contatos:{v:cont.length?cont.length:null},
+  horasCampo:{v:soma('campo')},
+  horasSistema:{v:soma('sistema')},
+  horasDpdp:{v:soma('dpdp')},
+  custo:{v:custos.length?totCusto:null},
+  polos:{v:polos.length?polos.length:null},
+  cobertura:{v:cobertura},
+  carteira:{v:todos.length?todos.length:null},
+  alertas:{v:al.det.length?al.v:null},
+  migracoes:{v:migr.length?migr.length:null},
+  linhas:{v:projeto.length?linhasAtivas:null},
+  clientesLinha:{v:cliPorLinha},
+  pontos:{v:S.perfil.estrutura.pontos==null?null:n(S.perfil.estrutura.pontos)},
+  trilha:{v:trilha},
+  marcos:{v:coll('perfil.dpdp.marcos').length?marcos:null},
+  lastro:{v:S.perfil.metas.lastroAtual==null?null:n(S.perfil.metas.lastroAtual)},
+  degrau:{v:S.perfil.carreira.degrauAtual?1:null,texto:S.perfil.carreira.degrauAtual||'—'},
+  distancia:{v:dist}
+ };
+ for(const id in V){
+  const x=V[id];
+  if(x.v==null&&id!=='degrau')x.texto='—';
+  if(id==='degrau'){x.estado=x.v==null?'vazio':'concluido';continue;}
+  if(x.v==null){x.estado='vazio';continue;}
+  const c=kcfg(id),meta=c.meta!==''&&c.meta!=null?n(c.meta):null,lim=c.limite!==''&&c.limite!=null?n(c.limite):null;
+  const dir=c.direcao||'acima';
+  const at=meta!=null&&(dir==='abaixo'?x.v<=meta:x.v>=meta);
+  const cruz=lim!=null&&(dir==='abaixo'?x.v<=lim:x.v>=lim);
+  x.estado=at?'concluido':cruz?'atencao':'ativo';
+  let txt=x.texto;
+  if(id==='janelas'||id==='sessoes'||id==='contatos'||id==='polos'||id==='carteira'||id==='migracoes'||id==='linhas'||id==='marcos'||id==='pontos')
+   txt=String(x.v);
+  else if(id==='horasCampo'||id==='horasSistema'||id==='horasDpdp')txt=fmt(x.v,1)+'h';
+  else if(id==='custo'||id==='lastro')txt=money(x.v);
+  else if(id==='alertas')txt='🔴 '+al.v+' · 🟡 '+al.a;
+  else txt=fmt(x.v,0)+'%';
+  if(c.meta!==''&&c.meta!=null&&id!=='alertas')txt+=' / '+fmt(c.meta,0);
+  x.texto=txt;
+ }
+ return V;
+}
+function kpiCard(id,K){const nome=KPI_NOMES[id],v=K[id];
+ const lbl={vazio:'vazio',ativo:'ativo',atencao:'atenção',concluido:'concluído'}[v.estado]||v.estado;
+ return '<div class="card st-'+v.estado+'"><h3>'+esc(nome)+'</h3><div class="big">'+esc(v.texto)+
+  '</div><div class="small"><span class="pill '+v.estado+'">'+lbl+'</span></div></div>';}
+function kpiGrid(ids,K){return ids.map(id=>kpiCard(id,K)).join('');}
+
+/* ---------- renderização ---------- */
+function show(p){
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='v-'+p));
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.painel===p));
+ window.scrollTo(0,0);
+}
+function hydrateScalars(){
+ document.querySelectorAll('input[data-path],select[data-path],textarea[data-path]').forEach(el=>{
+  const v=getPath(S,el.dataset.path);
+  if(el.type==='checkbox')el.checked=v===true;
+  else el.value=v==null?'':v;
+ });
+}
+function renderTop(K){
+ $('mes').value=S.mes;$('moedaPill').textContent=S.perfil.moeda?'Moeda: '+S.perfil.moeda:'Moeda: definir';
+}
+function renderAbertura(K){
+ const c=S.perfil.carreira,d=K.distancia;
+ $('traj').innerHTML='<span class="node '+(c.degrauAtual?'concluido':'vazio')+'">'+esc(c.degrauAtual||'[degrau atual]')+'</span>'+
+  '<span class="line"></span><span class="node '+(c.proximo.nome?'':'vazio')+'">'+esc(c.proximo.nome||'[próximo degrau]')+'</span>'+
+  '<span class="pill '+d.estado+'">'+esc(d.texto)+'</span>';
+ $('trajNota').textContent=c.proximo.prazo?'Prazo desejado: '+c.proximo.prazo:'Prazo não definido.';
+ const home=['janelas','horasCampo','custo','carteira','linhas','trilha'];
+ $('kpiHome').innerHTML=home.map(id=>kpiCard(id,K)).join('');
+}
+function renderHoje(K){
+ const hoje=new Date(),dia=DIAS[(hoje.getDay()+6)%7];
+ const rot=coll('perfil.territorio.rotacao').find(r=>r.dia===dia);
+ const nomePol=p=>{const x=coll('perfil.territorio.polos').find(y=>y.id===p);return x?x.nome:'—';};
+ const refl=coll('perfil.dpdp.reflexoes').filter(r=>r.aplicar).slice(-1)[0];
+ const cards=[
+  ['Dia',dia,'Horários: '+(rot?(rot.janelaManha||'—')+' / '+(rot.janelaTarde||'—'):'—')],
+  ['Polos',rot?nomePol(rot.poloManha)+' · '+nomePol(rot.poloTarde):'—','Definido na rotação do Perfil'],
+  ['Orçamento do dia',S.perfil.custo.tetoDiario?money(S.perfil.custo.tetoDiario):'—',S.perfil.custo.rotulo||'—'],
+  ['Próximo passo',S.perfil.carreira.proximo.nome||'—','Vem da Carreira'],
+  ['Reflexão aplicada',refl?(refl.acao||refl.aprendi||'—'):'—','Vem do DP&P']
+ ];
+ $('hojeInfo').innerHTML=cards.map(x=>'<div class="card '+(x[1]==='—'?'st-vazio':'')+'"><h3>'+x[0]+'</h3><div class="big" style="font-size:15px">'+esc(x[1])+'</div><div class="small">'+esc(x[2])+'</div></div>').join('');
+ $('kpi-hoje').innerHTML=kpiGrid(KPI_FAMILIAS['Execução'],K);
+}
+function renderTerritorio(K){$('kpi-territorio').innerHTML=kpiGrid(KPI_FAMILIAS['Custo & Território'],K);}
+function renderRecursos(K){$('kpi-recursos').innerHTML=kpiGrid(KPI_FAMILIAS['Tempo'],K);}
+function renderCarteira(K){
+ $('kpi-carteira').innerHTML=kpiGrid(KPI_FAMILIAS['Carteira'],K);
+ const al=alertas();
+ $('alertas').innerHTML=al.det.length?al.det.map(d=>'<div class="notice" style="margin-bottom:6px;border-color:'+
+  (d.sev==='vermelho'?'var(--red)':'var(--line)')+'"><b>'+esc(d.nome)+'</b> · '+esc(d.tipo)+
+  (d.script?'<br><span class="muted">'+esc(d.script)+'</span>':'')+'</div>').join(''):
+  '<div class="notice">Nenhum alerta com as regras atuais.</div>';
+}
+function renderEstrutura(K){$('kpi-estrutura').innerHTML=kpiGrid(KPI_FAMILIAS['Estrutura'],K);}
+function renderDpdp(K){$('kpi-dpdp').innerHTML=kpiGrid(KPI_FAMILIAS['DP&P & Meta'],K);}
+function renderCarreira(K){
+ $('kpi-carreira').innerHTML=kpiGrid(KPI_FAMILIAS['Carreira'],K);
+ const k=kpiValues();
+ const ler=(path,titulo)=>{
+  const arr=coll(path);
+  return '<div style="margin-bottom:14px"><b>'+titulo+'</b>'+(arr.length?
+   '<div class="tbl-wrap"><table class="tbl" style="margin-top:6px"><tr><th>Requisito</th><th style="text-align:right">Atual</th>'+
+   '<th style="text-align:right">Meta</th><th>Unidade</th><th style="text-align:right">Progresso</th></tr>'+
+   arr.map(r=>{const m=n(r.meta),p=m>0?n(r.atual)/m*100:null;
+    return '<tr><td>'+esc(r.nome||'—')+'</td><td style="text-align:right">'+fmt(r.atual)+'</td>'+
+     '<td style="text-align:right">'+fmt(r.meta)+'</td><td>'+esc(r.unidade||'—')+'</td>'+
+     '<td style="text-align:right">'+(p==null?'—':fmt(p,0)+'%')+'</td></tr>';}).join('')+'</table></div>':
+   '<div class="empty" style="margin-top:6px">Sem requisitos neste degrau.</div>')+'</div>';
+ };
+ $('requisitosLeitura').innerHTML=ler('perfil.carreira.requisitosAtual','Degrau atual — requisitos já cumpridos')+
+  ler('perfil.carreira.proximo.requisitos','Próximo degrau — requisitos a cumprir');
+ $('proximoPasso').innerHTML=S.perfil.carreira.proximo.nome?
+  'Próximo degrau: <b>'+esc(S.perfil.carreira.proximo.nome)+'</b>. '+
+  (k.distancia.texto!=='—'?'Distância: <b>'+esc(k.distancia.texto)+'</b>. ':'Requisitos ainda não preenchidos. ')+
+  'A distância vem dos requisitos acima. O que falta em pontos e clientes aparece em Estrutura e Carteira.':
+  '<span class="pill vazio">Defina o próximo degrau acima.</span>';
+ $('conexoes').innerHTML=[
+  'Estrutura → pontos e linhas alimentam a distância do próximo degrau.',
+  'Carteira → clientes por linha e migrações viram evidência.',
+  'Recursos → horas de campo e sistema mostram compatibilidade com o prazo.',
+  'DP&P → trilha e marcos entram na evolução.',
+  'Território → polos e cobertura mostram presença constante.',
+  'Carreira → o próximo passo aparece em Hoje todos os dias.'
+ ].map(x=>'• '+x).join('<br>');
+}
+function renderAll(){
+ const K=kpiValues();
+ renderTop(K);renderAbertura(K);renderHoje(K);renderTerritorio(K);
+ renderRecursos(K);renderCarteira(K);renderEstrutura(K);renderDpdp(K);renderCarreira(K);
+ for(const [v,paths] of Object.entries(PANEL_COLLS)){
+  const el=$('coll-'+v);if(!el)continue;
+  el.innerHTML=paths.map(p=>collCard(p,v)).join('');
+  paths.forEach(p=>renderColl(p,v));
+ }
+}
+function renderKpiCfg(){
+ const rows=[];
+ for(const [fam,ids] of Object.entries(KPI_FAMILIAS))for(const id of ids){
+  const c=kcfg(id);
+  rows.push('<tr><td><b>'+esc(KPI_NOMES[id])+'</b><br><span class="dim">'+esc(fam)+'</span></td>'+
+   '<td><input type="number" step="any" data-path="perfil.kpis.'+id+'.meta" value="'+(c.meta==null?'':esc(c.meta))+'"></td>'+
+   '<td><input type="number" step="any" data-path="perfil.kpis.'+id+'.limite" value="'+(c.limite==null?'':esc(c.limite))+'"></td>'+
+   '<td><select data-path="perfil.kpis.'+id+'.direcao"><option value="acima"'+(c.direcao==='acima'?' selected':'')+'>acima</option>'+
+   '<option value="abaixo"'+(c.direcao==='abaixo'?' selected':'')+'>abaixo</option></select></td></tr>');
+ }
+ $('kpiCfg').innerHTML='<div class="tbl-wrap"><table class="tbl"><tr><th>KPI</th><th>Meta</th><th>Limite</th><th>Direção</th></tr>'+rows.join('')+'</table></div>';
+}
+function download(obj,nome){
+ const b=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nome;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+/* ---------- formularios recolhaveis ---------- */
+function setCollOpen(path,open,card){
+ const wrap=card.querySelector('.coll-form-wrap'),btn=card.querySelector('[data-act="coll-toggle"]');
+ if(!wrap||!btn)return;
+ wrap.hidden=!open;
+ btn.setAttribute('aria-expanded',open?'true':'false');
+ btn.innerHTML=open?'<i class="fa-solid fa-minus"></i>':'<i class="fa-solid fa-plus"></i>';
+ btn.title=open?'Fechar formulário':'Abrir formulário';
+}
+function resetCollForm(path,card){
+ const form=card.querySelector('.form-grid');if(!form)return;
+ form.querySelectorAll('input,select,textarea').forEach(el=>{
+  if(el.type==='checkbox')el.checked=false;else el.value='';});
+ const btn=card.querySelector('[data-act="coll-add"]');
+ if(btn)btn.textContent='Adicionar';
+ editing=null;
+}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',e=>{
+ const nav=e.target.closest('[data-painel]');if(nav){show(nav.dataset.painel);return;}
+ const b=e.target.closest('[data-act]');if(!b)return;
+ const act=b.dataset.act,path=b.dataset.path,id=b.dataset.id;
+ if(act==='muda-mes')return;
+ if(act==='tema'){document.body.classList.toggle('light');return;}
+ const card=b.closest('.card')||document;
+ if(act==='coll-toggle'){const w=card.querySelector('.coll-form-wrap');if(w)setCollOpen(path,w.hidden,card);return;}
+ if(act==='coll-cancel'){resetCollForm(path,card);setCollOpen(path,false,card);return;}
+ if(act==='save-scalars'){
+  document.querySelectorAll('input[data-path],select[data-path],textarea[data-path]').forEach(el=>{
+   const v=getPath(S,el.dataset.path);
+   if(el.type==='checkbox')setPath(S,el.dataset.path,el.checked);
+   else if(el.type==='number')setPath(S,el.dataset.path,el.value===''?null:n(el.value));
+   else setPath(S,el.dataset.path,el.value);
+  });
+  save();return;
+ }
+ if(act==='coll-add'){
+  const obj=lerForm(path,card.querySelector('.form-grid'));
+  if(Object.values(obj).every(v=>v===''||v==null||v===false))return;
+  obj.id=editing&&editing.path===path?editing.id:uid();
+  if(editing&&editing.path===path){
+   const arr=coll(path),i=arr.findIndex(x=>x.id===editing.id);
+   if(i>=0)arr[i]=Object.assign({},arr[i],obj);
+   editing=null;
+  }else coll(path).push(obj);
+  save();return;
+ }
+ if(act==='coll-edit'){
+  const arr=coll(path),r=arr.find(x=>x.id===id);if(!r)return;
+  const form=card.querySelector('.form-grid');
+  SCHEMA[path].fields.forEach(f=>{const el=form.querySelector('[name="f-'+f.k+'"]');if(!el)return;
+   if(f.t==='checkbox')el.checked=r[f.k]===true;else el.value=r[f.k]==null?'':r[f.k];});
+  const btn=card.querySelector('[data-act="coll-add"]');
+  if(btn)btn.textContent='Salvar edição';
+  setCollOpen(path,true,card);
+  editing={path,id};return;
+ }
+ if(act==='coll-del'){
+  if(confirm('Remover este registro?')){setPath(S,path,coll(path).filter(x=>x.id!==id));save();}return;
+ }
+ if(act==='modelo-branco'){
+  if(!confirm('Substituir o Perfil atual por um modelo em branco?'))return;
+  S=blank();editing=null;hydrateScalars();renderKpiCfg();save();return;
+ }
+ if(act==='exportar-modelo'){
+  const m=blank();m.modelo=true;m.perfil.nome='';download(m,'zplaybook-modelo-em-branco.json');return;
+ }
+ if(act==='exportar-preenchimento'){download(S,'zplaybook-'+S.mes+'.json');return;}
+ if(act==='importar'){$('importFile').click();return;}
+});
+$('mes').addEventListener('change',e=>{if(/^\d{4}-\d{2}$/.test(e.target.value)){S.mes=e.target.value;save();}});
+$('importFile').addEventListener('change',async e=>{
+ const f=e.target.files&&e.target.files[0];if(!f)return;
+ try{const j=JSON.parse(await f.text());if(j.version!==1)throw new Error('versão');
+  const b=blank();S=Object.assign({},b,j,{perfil:Object.assign({},b.perfil,j.perfil||{}),
+   registros:Object.assign({},b.registros,j.registros||{})});
+  editing=null;hydrateScalars();renderKpiCfg();save();}
+ catch(err){alert('Arquivo inválido.');}e.target.value='';
+});
+hydrateScalars();renderKpiCfg();show('abertura');renderAll();
+</script>
+<script>
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  if (!(location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) return;
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { scope: './' })
+      .catch(function (e) { console.warn('PWA: service worker indisponível', e); });
+  });
+})();
+</script>
+</body>
+</html>

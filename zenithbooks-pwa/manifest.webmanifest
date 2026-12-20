@@ -1,0 +1,35 @@
+{
+  "id": "./",
+  "name": "Zenith Books — Biblioteca pessoal",
+  "short_name": "Books",
+  "description": "Zenith Books v0.1.1 — biblioteca pessoal offline de livros e áudios, coleções e estatísticas.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone"
+  ],
+  "background_color": "#0d0b12",
+  "theme_color": "#0d0b12",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-256.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
