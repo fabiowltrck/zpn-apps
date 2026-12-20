@@ -15,11 +15,26 @@ zplaybook/index.html       página do Z Playbook
 zenithbooks/index.html     página do Zenith Books
 zkompas/index.html         página do Z Kompas
 zenith/index.html          página do ZENITH
+zpn-pwa/                   versão web (PWA) do ZPN — v8.1.76
+zenith-pwa/                versão web (PWA) do ZENITH — v1.1.48
 favicon.png / favicon.ico  ícone do site
 ```
 
 Cada página de app traz: escopo, capturas reais em galeria com lightbox, visão geral,
 novidades, instalação, FAQ, hash SHA-256 copiável e link para a Release.
+
+## Versões web (PWA)
+
+ZPN e ZENITH também têm PWA hospedada em subpastas próprias, com `manifest.webmanifest`,
+`sw.js` e ícones — todos com caminhos relativos, compatíveis com o subdiretório do Pages.
+
+- `zpn-pwa/`: cópia da versão **8.1.76** (mais antiga que o AppImage 8.1.92). O site avisa
+  que regras/catálogo podem diferir.
+- `zenith-pwa/`: versão **1.1.48**, igual ao AppImage.
+
+Os dados de um PWA ficam no navegador, separados dos dados do app desktop. Para atualizar
+um PWA, substitua os arquivos da pasta correspondente e faça push. Z Playbook, Zenith Books
+e Z Kompas não tinham manifest/service worker, por isso não foram publicados como PWA.
 
 Os AppImages **não** ficam no repositório (o Pages serve arquivos estáticos pequenos).
 Eles são publicados como assets das **Releases**.

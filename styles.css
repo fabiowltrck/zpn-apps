@@ -557,3 +557,8 @@ button { cursor: pointer; }
 [data-theme="light"] .ico-sun { display: block; }
 .app-name a { color: inherit; }
 .app-name a:hover { color: var(--accent); }
+
+/* links para versões web/PWA */
+.pwa-link { margin: 14px 0 0; font-size: .8rem; }
+.pwa-link a { color: var(--accent); text-decoration: none; font-weight: 650; }
+.pwa-link a:hover { text-decoration: underline; }
