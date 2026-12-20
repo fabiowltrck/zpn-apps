@@ -4,257 +4,260 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <meta name="description" content="Downloads dos apps ZPN, Z Playbook, Zenith Books, Z Kompas e ZENITH para Linux (AppImage).">
-  <title>Apps ZPN — Downloads</title>
+  <meta name="description" content="Downloads e documentação de ZPN, Z Playbook, Zenith Books, Z Kompas e ZENITH em AppImage para Linux.">
+  <title>Projetos Z — Apps para Linux</title>
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
+  <meta property="og:title" content="Projetos Z — Apps para Linux"><meta property="og:description" content="Site oficial de downloads dos apps ZPN, Z Playbook, Zenith Books, Z Kompas e ZENITH."><meta property="og:type" content="website">
 </head>
 <body>
-  <div class="bg-orb orb-a" aria-hidden="true"></div>
-  <div class="bg-orb orb-b" aria-hidden="true"></div>
-
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#topo" aria-label="Início">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.9 6.2 20l1.1-6.5L2.6 8.8l6.5-.9L12 2z"/></svg>
-        </span>
-        <span class="brand-name">Projetos Z</span>
-      </a>
-      <nav class="header-nav" aria-label="Navegação">
-        <a href="#apps">Apps</a>
-        <a href="#instalacao">Instalação</a>
-        <a class="nav-gh" href="https://github.com/fabiowltrck/zpn-apps" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          <span>GitHub</span>
-        </a>
-      </nav>
+<div class="aurora a" aria-hidden="true"></div>
+<div class="aurora b" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Projetos Z — início">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.9 6.2 20l1.1-6.5L2.6 8.8l6.5-.9L12 2z"/></svg></span>
+      <span class="brand-name">Projetos <span>Z</span></span>
+    </a>
+    <nav class="header-nav" id="siteNav" aria-label="Navegação principal"><a href="#apps">Apps</a><a href="#destaque">Escopo do ZPN</a><a href="#instalar">Instalação</a><a href="#faq">FAQ</a><a class="nav-gh" href="https://github.com/fabiowltrck/zpn-apps" target="_blank" rel="noopener noreferrer" aria-label="Repositório no GitHub"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> <span>GitHub</span></a></nav>
+    <div style="display:flex;align-items:center;gap:8px">
+      <button class="icon-btn" id="themeToggle" type="button" title="Alternar tema">
+        <svg class="ico-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 019.8 3.5a8.5 8.5 0 1010.7 10.7z" stroke-linejoin="round"/></svg>
+        <svg class="ico-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+      </button>
     </div>
-  </header>
+  </div>
+</header>
 
-  <main id="topo">
-    <section class="hero wrap">
+<main>
+<section class="hero">
+  <div class="wrap hero-layout">
+    <div>
       <p class="eyebrow">Linux · AppImage · Offline</p>
-      <h1>Seus apps, <span class="hero-accent">prontos para usar.</span></h1>
-      <p class="hero-lead">Baixe a versão mais recente de cada aplicativo. Tudo roda localmente no seu computador — sem instalação complicada, sem depender de internet depois do download.</p>
+      <h1>Seus apps,<br><span class="grad">prontos para usar.</span></h1>
+      <p class="hero-lead">Cinco ferramentas desktop que rodam sem instalação complicada, com downloads verificados, documentação clara e versões organizadas. Uma página para cada app — tudo em um só lugar.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#apps">Ver downloads</a>
-        <a class="btn btn-ghost" href="#instalacao">Como instalar</a>
+        <a class="btn btn-primary" href="#apps"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M5 19h14" stroke-linecap="round" stroke-linejoin="round"/></svg> Ver downloads</a>
+        <a class="btn btn-ghost" href="#instalar">Como instalar</a>
       </div>
-      <div class="hero-meta" aria-label="Resumo">
-        <div class="meta-pill"><span class="meta-num">5</span> apps</div>
-        <div class="meta-pill"><span class="meta-num">x86_64</span> Linux</div>
-        <div class="meta-pill"><span class="meta-num">SHA-256</span> verificado</div>
-      </div>
-    </section>
-
-    <section class="apps-section wrap" id="apps" aria-labelledby="apps-title">
-      <div class="section-head">
-        <p class="eyebrow">Downloads</p>
-        <h2 id="apps-title">Escolha o aplicativo</h2>
-        <p class="section-lead">Cada card leva ao download direto da versão atual. O hash SHA-256 está junto para você conferir a integridade do arquivo.</p>
-      </div>
-
-      <div class="scope-hub-note">
-        <strong>Sobre o escopo:</strong> o <b>ZPN</b> é voltado a um modelo de negócio específico
-        (Amway / Z Polski Network). Os demais apps são ferramentas de uso geral.
-      </div>
-
-      <div class="apps-grid">
-
-        <article class="app-card" style="--accent:#2f6fdf;--accent-soft:#eaf1ff;">
-          <div class="card-top">
-            <div class="app-icon">
-              <img src="assets/zpn.png" alt="Ícone do ZPN" width="72" height="72" loading="lazy">
-            </div>
-            <div class="card-badges">
-              <span class="badge badge-version">v8.1.92</span>
-              <span class="badge badge-scope-specific">Modelo específico</span>
-              <span class="badge">AppImage</span>
-            </div>
-          </div>
-          <h3 class="app-name"><a href="zpn/">ZPN</a></h3>
-          <p class="app-tagline">Z Polski Network</p>
-          <p class="app-desc">Rede e operação comercial em um só lugar: CRM, simulações, cálculo de bônus, planejamento e acompanhamento — funcionando offline no desktop.</p>
-          <div class="card-actions">
-            <a class="btn btn-primary btn-download" href="https://github.com/fabiowltrck/zpn-apps/releases/download/zpn-v8.1.92/ZPN-8.1.92-x86_64.AppImage">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M5 19h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Baixar AppImage
-            </a>
-            <a class="btn btn-ghost btn-secondary" href="https://github.com/fabiowltrck/zpn-apps/releases/download/zpn-v8.1.92/ZPN-8.1.92-x86_64.AppImage.sha256">SHA-256</a>
-          </div>
-          <details class="hash-details">
-            <summary>Ver hash SHA-256</summary>
-            <code class="hash-code">fde68ebf3471ff29f61feef108e2782a084b1631978e6391bbe2d0df6d2638e1</code>
-          </details>
-        </article>
-          <p class="card-more-link"><a href="zpn/">Ver página do app →</a></p>
-
-        <article class="app-card" style="--accent:#1f8a6a;--accent-soft:#e8f6f1;">
-          <div class="card-top">
-            <div class="app-icon">
-              <img src="assets/zplaybook.png" alt="Ícone do Z Playbook" width="72" height="72" loading="lazy">
-            </div>
-            <div class="card-badges">
-              <span class="badge badge-version">v1.0.4</span>
-              <span class="badge">AppImage</span>
-            </div>
-          </div>
-          <h3 class="app-name"><a href="zplaybook/">Z Playbook</a></h3>
-          <p class="app-tagline">Estratégia visual da operação</p>
-          <p class="app-desc">Materializa a estratégia em um playbook visual: território, rotina, carteira, estrutura e indicadores — para consultar e atualizar com clareza.</p>
-          <div class="card-actions">
-            <a class="btn btn-primary btn-download" href="https://github.com/fabiowltrck/zpn-apps/releases/download/zplaybook-v1.0.4/ZPlaybook-1.0.4-x86_64.AppImage">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M5 19h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Baixar AppImage
-            </a>
-            <a class="btn btn-ghost btn-secondary" href="https://github.com/fabiowltrck/zpn-apps/releases/download/zplaybook-v1.0.4/ZPlaybook-1.0.4-x86_64.AppImage.sha256">SHA-256</a>
-          </div>
-          <details class="hash-details">
-            <summary>Ver hash SHA-256</summary>
-            <code class="hash-code">886633d354f48d6ffd58ac2e43478d3cb16b8a459c8057e9c0037830e313fadd</code>
-          </details>
-        </article>
-          <p class="card-more-link"><a href="zplaybook/">Ver página do app →</a></p>
-
-        <article class="app-card" style="--accent:#7a5bbd;--accent-soft:#f2effa;">
-          <div class="card-top">
-            <div class="app-icon">
-              <img src="assets/zenithbooks.svg" alt="Ícone do Zenith Books" width="72" height="72" loading="lazy">
-            </div>
-            <div class="card-badges">
-              <span class="badge badge-version">v0.1.1</span>
-              <span class="badge">AppImage</span>
-            </div>
-          </div>
-          <h3 class="app-name"><a href="zenithbooks/">Zenith Books</a></h3>
-          <p class="app-tagline">Biblioteca pessoal offline</p>
-          <p class="app-desc">Gerenciador de livros e áudios para organizar sua biblioteca local, com leitura e escuta em um ambiente simples e sem distrações.</p>
-          <div class="card-actions">
-            <a class="btn btn-primary btn-download" href="https://github.com/fabiowltrck/zpn-apps/releases/download/zenithbooks-v0.1.1/ZenithBooks-0.1.1-x86_64.AppImage">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M5 19h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Baixar AppImage
-            </a>
-            <a class="btn btn-ghost btn-secondary" href="https://github.com/fabiowltrck/zpn-apps/releases/download/zenithbooks-v0.1.1/ZenithBooks-0.1.1-x86_64.AppImage.sha256">SHA-256</a>
-          </div>
-          <details class="hash-details">
-            <summary>Ver hash SHA-256</summary>
-            <code class="hash-code">17e617e84937722eb62c4c697d6d5066fcee905b31fa5ccb350e87854695afe2</code>
-          </details>
-        </article>
-          <p class="card-more-link"><a href="zenithbooks/">Ver página do app →</a></p>
-
-        <article class="app-card" style="--accent:#d9772b;--accent-soft:#fbf1e8;">
-          <div class="card-top">
-            <div class="app-icon">
-              <img src="assets/zkompas.png" alt="Ícone do Z Kompas" width="72" height="72" loading="lazy">
-            </div>
-            <div class="card-badges">
-              <span class="badge badge-version">v1.1.0</span>
-              <span class="badge">AppImage</span>
-            </div>
-          </div>
-          <h3 class="app-name"><a href="zkompas/">Z Kompas</a></h3>
-          <p class="app-tagline">Decisões, não gastos</p>
-          <p class="app-desc">Um guia do ZPN para orientar decisões do dia a dia com foco no que importa — clareza na rota, sem ruído e sem planilhas soltas.</p>
-          <div class="card-actions">
-            <a class="btn btn-primary btn-download" href="https://github.com/fabiowltrck/zpn-apps/releases/download/zkompas-v1.1.0/ZKompas-1.1.0-x86_64.AppImage">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M5 19h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Baixar AppImage
-            </a>
-            <a class="btn btn-ghost btn-secondary" href="https://github.com/fabiowltrck/zpn-apps/releases/download/zkompas-v1.1.0/ZKompas-1.1.0-x86_64.AppImage.sha256">SHA-256</a>
-          </div>
-          <details class="hash-details">
-            <summary>Ver hash SHA-256</summary>
-            <code class="hash-code">ec44fbc1b1433e706597ebe1e8ed6694ec76364eedba17abd5bb19560666dbd5</code>
-          </details>
-        </article>
-          <p class="card-more-link"><a href="zkompas/">Ver página do app →</a></p>
-
-        <article class="app-card" style="--accent:#2b8aa0;--accent-soft:#e8f5f7;">
-          <div class="card-top">
-            <div class="app-icon">
-              <img src="assets/zenith.png" alt="Ícone do ZENITH" width="72" height="72" loading="lazy">
-            </div>
-            <div class="card-badges">
-              <span class="badge badge-version">v1.1.48</span>
-              <span class="badge">AppImage</span>
-            </div>
-          </div>
-          <h3 class="app-name"><a href="zenith/">ZENITH</a></h3>
-          <p class="app-tagline">Mentor executivo</p>
-          <p class="app-desc">Painel executivo offline para visão, prioridades e acompanhamento — um ponto central para manter o foco no que move o resultado.</p>
-          <div class="card-actions">
-            <a class="btn btn-primary btn-download" href="https://github.com/fabiowltrck/zpn-apps/releases/download/zenith-v1.1.48/ZENITH-1.1.48-x86_64.AppImage">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M5 19h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Baixar AppImage
-            </a>
-            <a class="btn btn-ghost btn-secondary" href="https://github.com/fabiowltrck/zpn-apps/releases/download/zenith-v1.1.48/ZENITH-1.1.48-x86_64.AppImage.sha256">SHA-256</a>
-          </div>
-          <details class="hash-details">
-            <summary>Ver hash SHA-256</summary>
-            <code class="hash-code">aadb7d762e796684d7ea78948460d2629f0ccbfdb660352040b3bb7e0a830aad</code>
-          </details>
-        </article>
-          <p class="card-more-link"><a href="zenith/">Ver página do app →</a></p>
-
-      </div>
-      <p class="releases-note">Todas as versões também estão na página de <a href="https://github.com/fabiowltrck/zpn-apps/releases" target="_blank" rel="noopener noreferrer">Releases no GitHub</a>.</p>
-    </section>
-
-    <section class="install-section wrap" id="instalacao" aria-labelledby="install-title">
-      <div class="section-head">
-        <p class="eyebrow">Instalação</p>
-        <h2 id="install-title">Como usar no Linux</h2>
-        <p class="section-lead">AppImage é um arquivo único: não precisa instalar dependências nem usar a loja.</p>
-      </div>
-      <div class="steps-grid">
-        <div class="step">
-          <div class="step-num">1</div>
-          <h3>Baixe o arquivo</h3>
-          <p>Clique em <strong>Baixar AppImage</strong> no app desejado. O arquivo <code>.AppImage</code> vai para a sua pasta de downloads.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <h3>Dê permissão de execução</h3>
-          <p>Pelo terminal, na pasta do arquivo:</p>
-          <pre class="code-block"><code>chmod +x ZPN-8.1.92-x86_64.AppImage</code></pre>
-          <p class="step-hint">Ou pelo gerenciador de arquivos: Propriedades → Permissões → “Permitir executar como programa”.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <h3>Abra o app</h3>
-          <p>Dê dois cliques no arquivo (ou execute pelo terminal). Para integrar ao menu do sistema, você pode usar o <strong>Gear Lever</strong>.</p>
-        </div>
-      </div>
-
-      <div class="verify-box">
-        <div class="verify-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <div>
-          <h3>Conferir integridade (opcional)</h3>
-          <p>Baixe também o arquivo <code>.sha256</code> e compare o hash:</p>
-          <pre class="code-block"><code>sha256sum -c ZPN-8.1.92-x86_64.AppImage.sha256</code></pre>
-          <p class="step-hint">Se aparecer <code>OK</code>, o download está íntegro.</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div>
-        <p class="footer-brand">Projetos Z</p>
-        <p class="footer-note">Apps desktop offline para Linux. Distribuídos como AppImage.</p>
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/fabiowltrck/zpn-apps" target="_blank" rel="noopener noreferrer">Repositório</a>
-        <a href="https://github.com/fabiowltrck/zpn-apps/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+      <div class="trust-row">
+        <span><i class="trust-dot"></i> 5 aplicativos ativos</span>
+        <span><i class="trust-dot"></i> hashes SHA-256 publicados</span>
+        <span><i class="trust-dot"></i> funcionam offline</span>
       </div>
     </div>
-  </footer>
-  <script src="app.js"></script>
+    <div class="showcase" aria-label="Prévia da interface do ZPN">
+      <div class="showcase-card">
+        <div class="window-bar"><i></i><i></i><i></i><b>ZPN · 8.1.92</b></div>
+        <img src="assets/shots/zpn-1.jpg" alt="Interface real do painel do ZPN" width="806" height="603">
+      </div>
+      <div class="float-card one"><b>107 SKUs</b><span>catálogo conferido</span></div>
+      <div class="float-card two"><b>100% offline</b><span class="up">sem login obrigatório</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight"><div class="wrap">
+  <div class="stat-strip reveal">
+    <div class="stat"><b>05</b><span>aplicativos publicados</span></div>
+    <div class="stat"><b>05</b><span>releases com binários</span></div>
+    <div class="stat"><b>x86_64</b><span>Linux · AppImage</span></div>
+    <div class="stat"><b>100%</b><span>uso offline</span></div>
+  </div>
+</div></section>
+
+<section class="section" id="apps"><div class="wrap">
+  <div class="section-head reveal">
+    <p class="eyebrow">Catálogo</p>
+    <h2>Escolha o aplicativo</h2>
+    <p>Cada app tem uma página própria com capturas reais, novidades, instalação e perguntas frequentes. Filtre por tipo de uso ou busque pelo nome.</p>
+  </div>
+  <div class="filter-bar reveal">
+    <div class="chips" role="group" aria-label="Filtrar aplicativos">
+      <button class="chip active" type="button" data-filter="all">Todos</button>
+      <button class="chip" type="button" data-filter="general">Uso geral</button>
+      <button class="chip" type="button" data-filter="specific">Modelo específico</button>
+    </div>
+    <label class="search-box">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
+      <input id="appSearch" type="search" placeholder="Buscar app ou recurso…" aria-label="Buscar aplicativo">
+      <kbd>/</kbd>
+    </label>
+  </div>
+  <p id="resultCount" aria-live="polite" style="color:var(--dim);font-size:.82rem;margin:0 0 14px">5 apps</p>
+  <div class="apps-grid">
+<article class="app-card reveal d1" data-release-prefix="zpn"
+       data-scope="specific"
+       data-name="ZPN Z Polski Network"
+       data-description="CRM, simulações, catálogo e cálculo de bônus para a operação Amway / Z Polski Network. Regras oficiais 2026–2027, offline."
+       data-tags="CRM Bônus Catálogo 107 SKUs Regras 2026–27"
+       style="--accent:#7c6cff;--accent-soft:rgba(124,108,255,.14);--accent-line:rgba(124,108,255,.38)">
+  <div class="app-card-thumb"><img src="assets/shots/zpn-1.jpg" alt="Captura do aplicativo ZPN" loading="lazy"></div>
+  <div class="app-card-body">
+    <div class="app-card-top">
+      <div class="app-icon"><img src="assets/zpn.png" alt="" width="48" height="48"></div>
+      <div style="min-width:0"><h3 class="app-name"><a href="zpn/">ZPN</a></h3><p class="app-tag">Z Polski Network</p></div>
+      <div class="badges"><span class="badge badge-version" data-field="version">v8.1.92</span><span class="badge badge-scope-specific">Modelo específico</span></div>
+    </div>
+    <p class="app-desc">CRM, simulações, catálogo e cálculo de bônus para a operação Amway / Z Polski Network. Regras oficiais 2026–2027, offline.</p>
+    <div class="tags"><span class="tag">CRM</span><span class="tag">Bônus</span><span class="tag">Catálogo 107 SKUs</span><span class="tag">Regras 2026–27</span></div>
+    <div class="card-actions">
+      <a class="btn btn-primary btn-sm" data-field="download" href="https://github.com/fabiowltrck/zpn-apps/releases/download/zpn-v8.1.92/ZPN-8.1.92-x86_64.AppImage"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M5 19h14" stroke-linecap="round" stroke-linejoin="round"/></svg> Baixar</a>
+      <a class="btn btn-ghost btn-sm" href="zpn/">Ver página</a>
+    </div>
+  </div>
+</article>
+
+<article class="app-card reveal d2" data-release-prefix="zplaybook"
+       data-scope="general"
+       data-name="Z Playbook Estratégia visual da operação"
+       data-description="Playbook visual de uso geral: território, rotina, recursos, carteira, estrutura e indicadores. Offline em AppImage."
+       data-tags="Uso geral Estratégia Playbook Importação JSON"
+       style="--accent:#2ec49b;--accent-soft:rgba(46,196,155,.13);--accent-line:rgba(46,196,155,.34)">
+  <div class="app-card-thumb"><img src="assets/shots/zplaybook-1.jpg" alt="Captura do aplicativo Z Playbook" loading="lazy"></div>
+  <div class="app-card-body">
+    <div class="app-card-top">
+      <div class="app-icon"><img src="assets/zplaybook.png" alt="" width="48" height="48"></div>
+      <div style="min-width:0"><h3 class="app-name"><a href="zplaybook/">Z Playbook</a></h3><p class="app-tag">Estratégia visual da operação</p></div>
+      <div class="badges"><span class="badge badge-version" data-field="version">v1.0.4</span><span class="badge badge-scope-general">Uso geral</span></div>
+    </div>
+    <p class="app-desc">Playbook visual de uso geral: território, rotina, recursos, carteira, estrutura e indicadores. Offline em AppImage.</p>
+    <div class="tags"><span class="tag">Uso geral</span><span class="tag">Estratégia</span><span class="tag">Playbook</span><span class="tag">Importação JSON</span></div>
+    <div class="card-actions">
+      <a class="btn btn-primary btn-sm" data-field="download" href="https://github.com/fabiowltrck/zpn-apps/releases/download/zplaybook-v1.0.4/ZPlaybook-1.0.4-x86_64.AppImage"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M5 19h14" stroke-linecap="round" stroke-linejoin="round"/></svg> Baixar</a>
+      <a class="btn btn-ghost btn-sm" href="zplaybook/">Ver página</a>
+    </div>
+  </div>
+</article>
+
+<article class="app-card reveal d3" data-release-prefix="zenithbooks"
+       data-scope="general"
+       data-name="Zenith Books Biblioteca pessoal offline"
+       data-description="Gerenciador de livros e áudios para uma biblioteca local: coleções, encontros, estatísticas e notas. Offline."
+       data-tags="Uso geral Leitura Áudios Biblioteca local"
+       style="--accent:#a485ff;--accent-soft:rgba(164,133,255,.14);--accent-line:rgba(164,133,255,.36)">
+  <div class="app-card-thumb"><img src="assets/shots/zenithbooks-1.jpg" alt="Captura do aplicativo Zenith Books" loading="lazy"></div>
+  <div class="app-card-body">
+    <div class="app-card-top">
+      <div class="app-icon"><img src="assets/zenithbooks.svg" alt="" width="48" height="48"></div>
+      <div style="min-width:0"><h3 class="app-name"><a href="zenithbooks/">Zenith Books</a></h3><p class="app-tag">Biblioteca pessoal offline</p></div>
+      <div class="badges"><span class="badge badge-version" data-field="version">v0.1.1</span><span class="badge badge-scope-general">Uso geral</span></div>
+    </div>
+    <p class="app-desc">Gerenciador de livros e áudios para uma biblioteca local: coleções, encontros, estatísticas e notas. Offline.</p>
+    <div class="tags"><span class="tag">Uso geral</span><span class="tag">Leitura</span><span class="tag">Áudios</span><span class="tag">Biblioteca local</span></div>
+    <div class="card-actions">
+      <a class="btn btn-primary btn-sm" data-field="download" href="https://github.com/fabiowltrck/zpn-apps/releases/download/zenithbooks-v0.1.1/ZenithBooks-0.1.1-x86_64.AppImage"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M5 19h14" stroke-linecap="round" stroke-linejoin="round"/></svg> Baixar</a>
+      <a class="btn btn-ghost btn-sm" href="zenithbooks/">Ver página</a>
+    </div>
+  </div>
+</article>
+
+<article class="app-card reveal d1" data-release-prefix="zkompas"
+       data-scope="general"
+       data-name="Z Kompas Decisões, não gastos"
+       data-description="Guia de decisões de uso geral: calibração, indicadores, tempo de vida, compromissos e alavancas. Offline."
+       data-tags="Uso geral Decisões Finanças pessoais Calibração"
+       style="--accent:#f0a33c;--accent-soft:rgba(240,163,60,.14);--accent-line:rgba(240,163,60,.34)">
+  <div class="app-card-thumb"><img src="assets/shots/zkompas-1.jpg" alt="Captura do aplicativo Z Kompas" loading="lazy"></div>
+  <div class="app-card-body">
+    <div class="app-card-top">
+      <div class="app-icon"><img src="assets/zkompas.png" alt="" width="48" height="48"></div>
+      <div style="min-width:0"><h3 class="app-name"><a href="zkompas/">Z Kompas</a></h3><p class="app-tag">Decisões, não gastos</p></div>
+      <div class="badges"><span class="badge badge-version" data-field="version">v1.1.0</span><span class="badge badge-scope-general">Uso geral</span></div>
+    </div>
+    <p class="app-desc">Guia de decisões de uso geral: calibração, indicadores, tempo de vida, compromissos e alavancas. Offline.</p>
+    <div class="tags"><span class="tag">Uso geral</span><span class="tag">Decisões</span><span class="tag">Finanças pessoais</span><span class="tag">Calibração</span></div>
+    <div class="card-actions">
+      <a class="btn btn-primary btn-sm" data-field="download" href="https://github.com/fabiowltrck/zpn-apps/releases/download/zkompas-v1.1.0/ZKompas-1.1.0-x86_64.AppImage"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M5 19h14" stroke-linecap="round" stroke-linejoin="round"/></svg> Baixar</a>
+      <a class="btn btn-ghost btn-sm" href="zkompas/">Ver página</a>
+    </div>
+  </div>
+</article>
+
+<article class="app-card reveal d2" data-release-prefix="zenith"
+       data-scope="general"
+       data-name="ZENITH Mentor executivo"
+       data-description="Cockpit offline de produtividade: agenda, tarefas, projetos, pomodoro, metas e mentor executivo. Uso geral."
+       data-tags="Uso geral Produtividade Agenda Pomodoro"
+       style="--accent:#35bcd6;--accent-soft:rgba(53,188,214,.13);--accent-line:rgba(53,188,214,.34)">
+  <div class="app-card-thumb"><img src="assets/shots/zenith-1.jpg" alt="Captura do aplicativo ZENITH" loading="lazy"></div>
+  <div class="app-card-body">
+    <div class="app-card-top">
+      <div class="app-icon"><img src="assets/zenith.png" alt="" width="48" height="48"></div>
+      <div style="min-width:0"><h3 class="app-name"><a href="zenith/">ZENITH</a></h3><p class="app-tag">Mentor executivo</p></div>
+      <div class="badges"><span class="badge badge-version" data-field="version">v1.1.48</span><span class="badge badge-scope-general">Uso geral</span></div>
+    </div>
+    <p class="app-desc">Cockpit offline de produtividade: agenda, tarefas, projetos, pomodoro, metas e mentor executivo. Uso geral.</p>
+    <div class="tags"><span class="tag">Uso geral</span><span class="tag">Produtividade</span><span class="tag">Agenda</span><span class="tag">Pomodoro</span></div>
+    <div class="card-actions">
+      <a class="btn btn-primary btn-sm" data-field="download" href="https://github.com/fabiowltrck/zpn-apps/releases/download/zenith-v1.1.48/ZENITH-1.1.48-x86_64.AppImage"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M5 19h14" stroke-linecap="round" stroke-linejoin="round"/></svg> Baixar</a>
+      <a class="btn btn-ghost btn-sm" href="zenith/">Ver página</a>
+    </div>
+  </div>
+</article>
+  </div>
+  <div class="empty-state" id="emptyState"><p>Nenhum aplicativo encontrado com esse filtro.</p></div>
+</div></section>
+
+<section class="section" id="destaque"><div class="wrap">
+  <div class="spotlight reveal" style="--accent:#7c6cff;--accent-soft:rgba(124,108,255,.14)">
+    <div class="spotlight-grid">
+      <div>
+        <p class="eyebrow" style="color:var(--amber)">Atenção ao escopo</p>
+        <h2>O ZPN não é um aplicativo de uso geral</h2>
+        <p class="warn-line">Ele foi criado para a operação <strong>Amway / Z Polski Network</strong>.</p>
+        <p>Regras de bônus, conversão PV/VN, incentivos, qualificações, CRM, arquetipos e o catálogo de 107 SKUs seguem esse modelo específico. Os cálculos foram conferidos contra a documentação oficial 2026–2027.</p>
+        <p><strong>Se você não atua nessa operação, os números e as regras não se aplicam ao seu negócio.</strong> Os demais apps deste site são ferramentas de uso geral e podem ser usados independentemente.</p>
+        <div class="hero-actions" style="margin:26px 0 0"><a class="btn btn-primary" href="zpn/">Conhecer o ZPN</a><a class="btn btn-ghost" href="#apps">Ver os outros apps</a></div>
+      </div>
+      <div class="mosaic">
+        <figure><img src="assets/shots/zpn-2.jpg" alt="Rede e árvore do ZPN" loading="lazy"></figure>
+        <figure><img src="assets/shots/zpn-3.jpg" alt="Simulador do ZPN" loading="lazy"></figure>
+        <figure><img src="assets/shots/zpn-1.jpg" alt="Painel do ZPN" loading="lazy"></figure>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="section" id="instalar"><div class="wrap">
+  <div class="section-head center reveal"><p class="eyebrow">Simples e verificável</p><h2>Do download ao primeiro uso</h2><p>Três passos, sem instalação de dependências e com conferência de integridade.</p></div>
+  <div class="step-grid">
+    <div class="step reveal d1"><div class="step-num">01</div><h3>Baixe a Release</h3><p>Escolha a versão na página do app ou na aba Releases. Baixe também o arquivo <code>.sha256</code> correspondente.</p></div>
+    <div class="step reveal d2"><div class="step-num">02</div><h3>Confira o arquivo</h3><p>Rode <code>sha256sum -c arquivo.sha256</code> na pasta do download. A resposta <code>OK</code> confirma que nada foi corrompido.</p></div>
+    <div class="step reveal d3"><div class="step-num">03</div><h3>Abra ou integre</h3><p>Dê <code>chmod +x</code> e abra com duplo clique. Para ter o app no menu, use o Gear Lever.</p></div>
+  </div>
+</div></section>
+
+<section class="section" id="faq"><div class="wrap narrow">
+  <div class="section-head center reveal"><p class="eyebrow">Dúvidas frequentes</p><h2>Antes de baixar</h2></div>
+  <div class="faq-list"><details class="faq-item reveal"><summary>O que são esses aplicativos?</summary><div class="faq-body"><p>São ferramentas desktop para Linux, distribuídas como AppImage. Cada uma tem sua própria página com descrição, capturas reais, versões e instruções de instalação.</p></div></details>
+<details class="faq-item reveal"><summary>O ZPN serve para qualquer negócio?</summary><div class="faq-body"><p>Não. O ZPN é voltado a um modelo de negócio específico — Amway / Z Polski Network — e suas regras, cálculos e catálogo refletem essa operação. Os outros quatro apps são de uso geral.</p></div></details>
+<details class="faq-item reveal"><summary>Como instalo um AppImage?</summary><div class="faq-body"><p>Baixe o arquivo na Release, dê permissão de execução com <code>chmod +x nome-do-arquivo.AppImage</code> e abra. O Gear Lever também pode integrar o app ao menu do sistema.</p></div></details>
+<details class="faq-item reveal"><summary>Os arquivos são grandes. Por que não estão no Pages?</summary><div class="faq-body"><p>Cada AppImage tem cerca de 126 a 131 MB. O GitHub Pages serve arquivos estáticos pequenos; por isso os binários ficam nas Releases, e o site apenas linka para eles.</p></div></details>
+<details class="faq-item reveal"><summary>Como sei que o download é íntegro?</summary><div class="faq-body"><p>Cada Release inclui um arquivo <code>.sha256</code>. Baixe os dois arquivos e rode <code>sha256sum -c arquivo.sha256</code>. Se aparecer <code>OK</code>, está correto.</p></div></details></div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand"><span class="brand-mark" aria-hidden="true" style="width:26px;height:26px;border-radius:8px"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.9 6.2 20l1.1-6.5L2.6 8.8l6.5-.9L12 2z"/></svg></span> Projetos Z</p>
+      <p class="footer-note">Aplicativos desktop offline para Linux, distribuídos como AppImage. Downloads hospedados nas Releases do GitHub.</p>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Início</a>
+      <a href="index.html#apps">Apps</a>
+      <a href="https://github.com/fabiowltrck/zpn-apps" target="_blank" rel="noopener noreferrer">Repositório</a>
+      <a href="https://github.com/fabiowltrck/zpn-apps/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+    </div>
+  </div>
+</footer>
+<button class="back-top" id="backTop" type="button" aria-label="Voltar ao topo">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5m0 0l-6 6m6-6l6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<script src="app.js"></script>
 </body>
 </html>

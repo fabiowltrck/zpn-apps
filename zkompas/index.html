@@ -4,154 +4,184 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <meta name="description" content="Z Kompas — ferramenta de uso geral. Download do AppImage para Linux.">
-  <title>Z Kompas — Download</title>
+  <meta name="description" content="Guia de decisões de uso geral: calibração, indicadores, tempo de vida, compromissos e alavancas. Offline.">
+  <title>Z Kompas — Download e documentação</title>
   <link rel="icon" href="../favicon.png" type="image/png">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../styles.css">
+  
 </head>
-<body data-release-prefix="zkompas">
-  <div class="bg-orb orb-a" aria-hidden="true"></div>
-  <div class="bg-orb orb-b" aria-hidden="true"></div>
-
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="../index.html" aria-label="Voltar ao início">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.9 6.2 20l1.1-6.5L2.6 8.8l6.5-.9L12 2z"/></svg>
-        </span>
-        <span class="brand-name">Projetos Z</span>
-      </a>
-      <nav class="header-nav" aria-label="Navegação">
-        <a href="../index.html#apps">Todos os apps</a>
-        <a href="#visao">Visão geral</a>
-        <a href="#download">Download</a>
-        <a class="nav-gh" href="https://github.com/fabiowltrck/zpn-apps" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          <span>GitHub</span>
-        </a>
-      </nav>
+<body data-release-prefix="zkompas" style="--accent:#f0a33c;--accent-soft:rgba(240,163,60,.14);--accent-line:rgba(240,163,60,.34)">
+<div class="aurora a" aria-hidden="true"></div>
+<div class="aurora b" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Projetos Z — início">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.9 6.2 20l1.1-6.5L2.6 8.8l6.5-.9L12 2z"/></svg></span>
+      <span class="brand-name">Projetos <span>Z</span></span>
+    </a>
+    <nav class="header-nav" id="siteNav" aria-label="Navegação principal"><a href="../index.html#apps">Apps</a><a href="#visao">Visão geral</a><a href="#capturas">Capturas</a><a href="#download">Download</a><a href="#faq">FAQ</a><a class="nav-gh" href="https://github.com/fabiowltrck/zpn-apps" target="_blank" rel="noopener noreferrer" aria-label="Repositório no GitHub"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> <span>GitHub</span></a></nav>
+    <div style="display:flex;align-items:center;gap:8px">
+      <button class="icon-btn" id="themeToggle" type="button" title="Alternar tema">
+        <svg class="ico-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 019.8 3.5a8.5 8.5 0 1010.7 10.7z" stroke-linejoin="round"/></svg>
+        <svg class="ico-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+      </button>
     </div>
-  </header>
-
-  <main id="topo">
-    <section class="wrap app-hero" style="--accent:#d9772b;--accent-soft:#fbf1e8">
-      <nav class="breadcrumb" aria-label="Trilha de navegação">
-        <a href="../index.html">Apps</a><span aria-hidden="true">/</span><span aria-current="page">Z Kompas</span>
-      </nav>
-      <div class="app-hero-grid">
-        <div class="app-icon app-icon-xl">
-          <img src="../assets/zkompas.png" alt="Ícone do Z Kompas" width="104" height="104">
-        </div>
-        <div>
-          <p class="eyebrow">Decisões, não gastos</p>
-          <h1>Z Kompas</h1>
-          <div class="hero-badges">
-            <span class="badge badge-version" data-field="version">v1.1.0</span>
-            <span class="badge badge-scope ">Uso geral</span>
-            <span class="badge">Linux · AppImage</span>
-          </div>
-          <p class="hero-lead">Ferramenta de orientação de decisões, de uso geral. Não exige um modelo de negócio específico para funcionar.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" data-field="download" href="https://github.com/fabiowltrck/zpn-apps/releases/download/zkompas-v1.1.0/ZKompas-1.1.0-x86_64.AppImage">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M5 19h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Baixar AppImage
-            </a>
-            <a class="btn btn-ghost" data-field="hash" href="https://github.com/fabiowltrck/zpn-apps/releases/download/zkompas-v1.1.0/ZKompas-1.1.0-x86_64.AppImage.sha256">Ver SHA-256</a>
-            <a class="btn btn-ghost" href="#visao">Saiba mais</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="wrap" aria-label="Escopo do aplicativo">
-      <div class="scope-note " style="--accent:#d9772b;--accent-soft:#fbf1e8">
-        <div class="scope-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></div>
-        <div>
-          <h2>Ferramenta de uso geral</h2>
-          <p>Este aplicativo <strong>não está vinculado a um modelo de negócio específico</strong>. Ele pode ser usado de forma independente, para organizar informações, estratégia ou leitura, sem depender de regras comerciais de uma operação.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="wrap content-section" id="visao" style="--accent:#d9772b;--accent-soft:#fbf1e8">
-      <div class="content-grid">
-        <div class="info-card">
-          <h2>O que o Z Kompas faz</h2>
-          <p>Ferramenta de orientação de decisões, de uso geral. Não exige um modelo de negócio específico para funcionar.</p>
-          <h3>Destaques</h3>
-          <ul class="feature-list">
-      <li>Guia passo a passo para decidir com clareza o próximo movimento.</li>
-      <li>Foco em direção e prioridades, não em planilhas soltas.</li>
-      <li>Interface enxuta e offline.</li>
-      <li>Pode ser usado de forma independente, fora de qualquer operação comercial.</li>
-          </ul>
-        </div>
-        <div class="info-card" id="download">
-          <h2>Download</h2>
-          <p>Versão <strong data-field="version">v1.1.0</strong> para Linux x86_64, no formato AppImage.</p>
-          <div class="card-actions">
-            <a class="btn btn-primary btn-download" data-field="download" href="https://github.com/fabiowltrck/zpn-apps/releases/download/zkompas-v1.1.0/ZKompas-1.1.0-x86_64.AppImage">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M5 19h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Baixar
-            </a>
-            <a class="btn btn-ghost btn-secondary" data-field="hash" href="https://github.com/fabiowltrck/zpn-apps/releases/download/zkompas-v1.1.0/ZKompas-1.1.0-x86_64.AppImage.sha256">SHA-256</a>
-          </div>
-          <details class="hash-details">
-            <summary>Ver hash SHA-256</summary>
-            <code class="hash-code" data-field="hash-code">ec44fbc1b1433e706597ebe1e8ed6694ec76364eedba17abd5bb19560666dbd5</code>
-          </details>
-          <h3>Versões anteriores</h3>
-          <p>Todas as versões publicadas estão na aba <a href="https://github.com/fabiowltrck/zpn-apps/releases" target="_blank" rel="noopener noreferrer">Releases</a>.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="wrap content-section" id="instalacao" style="--accent:#d9772b;--accent-soft:#fbf1e8">
-      <div class="content-grid">
-        <div class="info-card">
-          <h2>Como instalar</h2>
-          <p>Baixe o arquivo, dê permissão de execução e abra. Não é necessário instalar dependências.</p>
-          <pre class="code-block"><code>chmod +x ZKompas-1.1.0-x86_64.AppImage</code></pre>
-          <p>Depois, abra com duplo clique no gerenciador de arquivos ou integre ao menu com o <strong>Gear Lever</strong>.</p>
-        </div>
-        <div class="info-card">
-          <h2>Conferir integridade</h2>
-          <p>Baixe o <code>.sha256</code> junto com o AppImage e rode:</p>
-          <pre class="code-block"><code>sha256sum -c ZKompas-1.1.0-x86_64.AppImage.sha256</code></pre>
-          <p>Se aparecer <code>OK</code>, o arquivo está íntegro.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="wrap content-section" style="--accent:#d9772b;--accent-soft:#fbf1e8">
-      <div class="info-card">
-        <h2>Novidades</h2>
-        <ul class="changelog">
-        <li><b>1.1.0</b> — Versão atual do guia de decisões.</li>
-        <li><b>1.0.0</b> — Primeira versão do Z Kompas.</li>
-        </ul>
-        <a class="back-link" href="../index.html#apps">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5m0 0l6-6m-6 6l6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Voltar a todos os apps
-        </a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
+  </div>
+</header>
+<main>
+  <section class="wrap app-hero">
+    <nav class="crumb" aria-label="Trilha de navegação"><a href="../index.html">Início</a><span>/</span><a href="../index.html#apps">Apps</a><span>/</span><span aria-current="page">Z Kompas</span></nav>
+    <div class="app-hero-grid">
+      <div class="app-icon app-icon-xl"><img src="../assets/zkompas.png" alt="Ícone do Z Kompas" width="116" height="116"></div>
       <div>
-        <p class="footer-brand">Projetos Z</p>
-        <p class="footer-note">Apps desktop offline para Linux. Distribuídos como AppImage.</p>
+        <p class="eyebrow">Decisões, não gastos</p>
+        <h1>Z Kompas</h1>
+        <div class="hero-badges">
+          <span class="badge badge-version" data-field="version">v1.1.0</span>
+          <span class="badge badge-scope-general">Uso geral</span>
+          <span class="badge">Linux · AppImage</span>
+        </div>
+        <p class="hero-lead">Ferramenta de orientação de decisões, de uso geral. Ajuda a transformar números e compromissos em uma direção clara, sem exigir um modelo de negócio específico.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" data-field="download" href="https://github.com/fabiowltrck/zpn-apps/releases/download/zkompas-v1.1.0/ZKompas-1.1.0-x86_64.AppImage"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M5 19h14" stroke-linecap="round" stroke-linejoin="round"/></svg> Baixar AppImage</a>
+          <a class="btn btn-ghost" data-field="hash" href="https://github.com/fabiowltrck/zpn-apps/releases/download/zkompas-v1.1.0/ZKompas-1.1.0-x86_64.AppImage.sha256">Ver SHA-256</a>
+          <a class="btn btn-ghost" href="#visao">Documentação</a>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="../index.html">Início</a>
-        <a href="https://github.com/fabiowltrck/zpn-apps" target="_blank" rel="noopener noreferrer">Repositório</a>
-        <a href="https://github.com/fabiowltrck/zpn-apps/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+      <div class="hero-shot"><img src="../assets/shots/zkompas-1.jpg" alt="Interface real do Z Kompas" width="806" height="603"></div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="Escopo do aplicativo">
+    <div class="scope-note ">
+      <div class="scope-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></div>
+      <div><h2>Ferramenta de uso geral</h2><p>Este aplicativo <strong>não está vinculado a um modelo de negócio específico</strong>. É um guia de decisões de uso geral, que pode ser empregado em finanças pessoais, projetos ou qualquer situação em que seja preciso escolher uma direção com mais clareza.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap app-layout" id="visao">
+    <div class="main-col">
+      <div class="tabs" role="tablist" aria-label="Seções da documentação">
+        <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="visao">Visão geral</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="capturas">Capturas</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="novidades">Novidades</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="instalacao">Instalação</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="faq">FAQ</button>
+      </div>
+
+      <div class="tab-panel active" data-panel="visao" role="tabpanel">
+        <div class="glass">
+          <h2>O que o Z Kompas faz</h2>
+          <p>Ferramenta de orientação de decisões, de uso geral. Ajuda a transformar números e compromissos em uma direção clara, sem exigir um modelo de negócio específico.</p>
+          <h3>Destaques</h3>
+          <div class="feature-grid"><div class="feature"><i>✓</i><div><b>Calibração</b><span>Ajuste moeda, conta e precisão para refletir a sua realidade.</span></div></div>
+<div class="feature"><i>✓</i><div><b>Indicadores</b><span>Receitas, despesas e compromissos em uma linha de base compreensível.</span></div></div>
+<div class="feature"><i>✓</i><div><b>Tempo de vida</b><span>Entenda o efeito das decisões no longo prazo.</span></div></div>
+<div class="feature"><i>✓</i><div><b>Alavancas e fechamento</b><span>Teste cenários e chegue a um próximo passo objetivo.</span></div></div></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="capturas" role="tabpanel" id="capturas">
+        <div class="glass">
+          <h2>O aplicativo por dentro</h2>
+          <p>Capturas reais da interface. Clique em qualquer imagem para ampliar e use as setas do teclado para navegar.</p>
+          <div class="gallery"><figure class="shot" data-caption="Calibração"><img src="../assets/shots/zkompas-1.jpg" data-full="../assets/shots/zkompas-1.jpg" alt="Z Kompas — Calibração" width="806" height="603" loading="lazy"><figcaption><span>Calibração</span><span>ampliar ⤢</span></figcaption></figure>
+<figure class="shot" data-caption="Indicadores"><img src="../assets/shots/zkompas-2.jpg" data-full="../assets/shots/zkompas-2.jpg" alt="Z Kompas — Indicadores" width="806" height="603" loading="lazy"><figcaption><span>Indicadores</span><span>ampliar ⤢</span></figcaption></figure>
+<figure class="shot" data-caption="Alavancas"><img src="../assets/shots/zkompas-3.jpg" data-full="../assets/shots/zkompas-3.jpg" alt="Z Kompas — Alavancas" width="806" height="603" loading="lazy"><figcaption><span>Alavancas</span><span>ampliar ⤢</span></figcaption></figure></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="novidades" role="tabpanel">
+        <div class="glass">
+          <h2>Novidades</h2>
+          <p>Versões publicadas neste site. O histórico completo fica nas <a href="https://github.com/fabiowltrck/zpn-apps/releases" target="_blank" rel="noopener noreferrer">Releases</a>.</p>
+          <ul class="timeline"><li><b>v1.1.0</b><p>Versão atual do guia de decisões.</p></li>
+<li><b>v1.0.0</b><p>Primeira versão do Z Kompas.</p></li></ul>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="instalacao" role="tabpanel" id="instalacao">
+        <div class="glass">
+          <h2>Instalação e verificação</h2>
+          <p>Não é necessário instalar dependências. O arquivo é um AppImage para Linux x86_64.</p>
+          <div class="install-grid">
+            <div class="install-step"><b>1 · Permissão</b><code class="code-block">chmod +x ZKompas-1.1.0-x86_64.AppImage</code></div>
+            <div class="install-step"><b>2 · Integridade</b><code class="code-block">sha256sum -c ZKompas-1.1.0-x86_64.AppImage.sha256</code></div>
+          </div>
+          <h3>Abrir o aplicativo</h3>
+          <p>Use o duplo clique no gerenciador de arquivos ou integre ao menu do sistema com o <strong>Gear Lever</strong>. Para atualizar, substitua o AppImage: os dados do app são preservados.</p>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="faq" role="tabpanel" id="faq">
+        <div class="glass"><h2>Perguntas frequentes</h2><div class="faq-list"><details class="faq-item"><summary>Preciso atuar em um modelo de negócio específico?</summary><div class="faq-body"><p>Não. O Z Kompas é de uso geral: serve para orientar decisões e organizar números em qualquer contexto.</p></div></details>
+<details class="faq-item"><summary>É um aplicativo de contabilidade?</summary><div class="faq-body"><p>Não. É um guia de decisão. Ele organiza cenários e compromissos, sem substituir um contador.</p></div></details>
+<details class="faq-item"><summary>Funciona offline?</summary><div class="faq-body"><p>Sim. Todo o cálculo acontece no seu computador.</p></div></details>
+<details class="faq-item"><summary>Posso restorear um backup?</summary><div class="faq-body"><p>Sim. O app oferece backup e restauração para você guardar seu cenário.</p></div></details></div></div>
       </div>
     </div>
-  </footer>
-  <script src="../app.js"></script>
+
+    <aside class="side-col" id="download">
+      <div class="glass side-card">
+        <p class="eyebrow" style="margin-bottom:6px">Versão atual</p>
+        <div class="version-big" data-field="version">v1.1.0</div>
+        <div class="file-name">ZKompas-1.1.0-x86_64.AppImage</div>
+        <div class="hero-actions" style="margin:18px 0 0">
+          <a class="btn btn-primary btn-block" data-field="download" href="https://github.com/fabiowltrck/zpn-apps/releases/download/zkompas-v1.1.0/ZKompas-1.1.0-x86_64.AppImage"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M5 19h14" stroke-linecap="round" stroke-linejoin="round"/></svg> Baixar AppImage</a>
+          <a class="btn btn-ghost btn-block" data-field="hash" href="https://github.com/fabiowltrck/zpn-apps/releases/download/zkompas-v1.1.0/ZKompas-1.1.0-x86_64.AppImage.sha256">Baixar arquivo .sha256</a>
+        </div>
+        <div class="divider"></div>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:8px"><strong style="color:var(--text)">SHA-256</strong> do arquivo:</p>
+        <code class="hash-box" data-field="hash-code">ec44fbc1b1433e706597ebe1e8ed6694ec76364eedba17abd5bb19560666dbd5</code>
+        <div class="hash-actions"><button class="btn btn-ghost btn-sm copy-btn" type="button" data-copy="[data-field='hash-code']">Copiar hash</button></div>
+      </div>
+      <div class="glass side-card">
+        <p class="eyebrow" style="margin-bottom:6px">Distribuição</p>
+        <p>O binário está hospedado nas <a href="https://github.com/fabiowltrck/zpn-apps/releases" target="_blank" rel="noopener noreferrer">Releases</a>. O Pages mostra a documentação.</p>
+      </div>
+    </aside>
+  </section>
+
+  <section class="wrap section tight">
+    <div class="section-head"><p class="eyebrow">Continue explorando</p><h2>Outros aplicativos</h2></div>
+    <div class="related"><a class="rel-card" href="../zpn/" style="--accent:#7c6cff;--accent-soft:rgba(124,108,255,.14);--accent-line:rgba(124,108,255,.38)"><span class="app-icon"><img src="../assets/zpn.png" alt="" width="42" height="42"></span><span><b>ZPN</b><span>Z Polski Network</span></span></a>
+<a class="rel-card" href="../zplaybook/" style="--accent:#2ec49b;--accent-soft:rgba(46,196,155,.13);--accent-line:rgba(46,196,155,.34)"><span class="app-icon"><img src="../assets/zplaybook.png" alt="" width="42" height="42"></span><span><b>Z Playbook</b><span>Estratégia visual da operação</span></span></a></div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand"><span class="brand-mark" aria-hidden="true" style="width:26px;height:26px;border-radius:8px"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.9 6.2 20l1.1-6.5L2.6 8.8l6.5-.9L12 2z"/></svg></span> Projetos Z</p>
+      <p class="footer-note">Aplicativos desktop offline para Linux, distribuídos como AppImage. Downloads hospedados nas Releases do GitHub.</p>
+    </div>
+    <div class="footer-links">
+      <a href="../index.html">Início</a>
+      <a href="../index.html#apps">Apps</a>
+      <a href="https://github.com/fabiowltrck/zpn-apps" target="_blank" rel="noopener noreferrer">Repositório</a>
+      <a href="https://github.com/fabiowltrck/zpn-apps/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+    </div>
+  </div>
+</footer>
+<button class="back-top" id="backTop" type="button" aria-label="Voltar ao topo">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5m0 0l-6 6m6-6l6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Captura ampliada">
+  <button class="icon-btn lightbox-close" type="button" data-lb-close aria-label="Fechar">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+  </button>
+  <div class="lightbox-inner">
+    <img id="lbImage" src="" alt="">
+    <div class="lightbox-bar">
+      <button class="icon-btn" type="button" data-lb-prev aria-label="Captura anterior"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span id="lbCaption"></span><span id="lbIndex"></span>
+      <button class="icon-btn" type="button" data-lb-next aria-label="Próxima captura"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+</div>
+<script src="../app.js"></script>
 </body>
 </html>
