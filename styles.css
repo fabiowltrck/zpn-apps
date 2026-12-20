@@ -562,3 +562,24 @@ button { cursor: pointer; }
 .pwa-link { margin: 14px 0 0; font-size: .8rem; }
 .pwa-link a { color: var(--accent); text-decoration: none; font-weight: 650; }
 .pwa-link a:hover { text-decoration: underline; }
+
+/* link para o Gear Lever */
+.gear-card {
+  display: flex; align-items: center; gap: 20px;
+  margin-top: 22px; padding: 22px 24px;
+  border-radius: 18px; border: 1px solid var(--line);
+  background: linear-gradient(100deg, var(--accent-soft), transparent 70%), var(--surface);
+  box-shadow: var(--glow);
+}
+.gear-icon {
+  width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0;
+  display: grid; place-items: center; color: var(--accent);
+  background: var(--accent-soft); border: 1px solid var(--accent-line);
+}
+.gear-copy { flex: 1; min-width: 0; }
+.gear-copy h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.gear-copy p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+@media (max-width: 680px) {
+  .gear-card { flex-direction: column; align-items: flex-start; }
+  .gear-card .btn { width: 100%; }
+}

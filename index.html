@@ -233,7 +233,12 @@
   <div class="step-grid">
     <div class="step reveal d1"><div class="step-num">01</div><h3>Baixe a Release</h3><p>Escolha a versão na página do app ou na aba Releases. Baixe também o arquivo <code>.sha256</code> correspondente.</p></div>
     <div class="step reveal d2"><div class="step-num">02</div><h3>Confira o arquivo</h3><p>Rode <code>sha256sum -c arquivo.sha256</code> na pasta do download. A resposta <code>OK</code> confirma que nada foi corrompido.</p></div>
-    <div class="step reveal d3"><div class="step-num">03</div><h3>Abra ou integre</h3><p>Dê <code>chmod +x</code> e abra com duplo clique. Para ter o app no menu, use o Gear Lever.</p></div>
+    <div class="step reveal d3"><div class="step-num">03</div><h3>Abra ou integre</h3><p>Dê <code>chmod +x</code> e abra com duplo clique. Para ter o app no menu, use o <a href="https://flathub.org/apps/it.mijorus.gearlever" target="_blank" rel="noopener noreferrer">Gear Lever</a>.</p></div>
+  </div>
+  <div class="gear-card reveal" style="--accent:#ff8a3d;--accent-soft:rgba(255,138,61,.12);--accent-line:rgba(255,138,61,.35)">
+    <div class="gear-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="3"/><path d="M8.2 15.8 18 6m-3-1 4 4M14 4l6 6"/></svg></div>
+    <div class="gear-copy"><h3>Gear Lever</h3><p>Gerencie AppImages como apps instalados: adicione pelo arquivo, atualize e remova pelo menu. É um Flatpak, disponível no Flathub.</p></div>
+    <a class="btn btn-ghost" href="https://flathub.org/apps/it.mijorus.gearlever" target="_blank" rel="noopener noreferrer">Instalar no Flathub ↗</a>
   </div>
 </div></section>
 
@@ -241,7 +246,7 @@
   <div class="section-head center reveal"><p class="eyebrow">Dúvidas frequentes</p><h2>Antes de baixar</h2></div>
   <div class="faq-list"><details class="faq-item reveal"><summary>O que são esses aplicativos?</summary><div class="faq-body"><p>São ferramentas desktop para Linux, distribuídas como AppImage. Cada uma tem sua própria página com descrição, capturas reais, versões e instruções de instalação.</p></div></details>
 <details class="faq-item reveal"><summary>O ZPN serve para qualquer negócio?</summary><div class="faq-body"><p>Não. O ZPN é voltado a um modelo de negócio específico — Amway / Z Polski Network — e suas regras, cálculos e catálogo refletem essa operação. Os outros quatro apps são de uso geral.</p></div></details>
-<details class="faq-item reveal"><summary>Como instalo um AppImage?</summary><div class="faq-body"><p>Baixe o arquivo na Release, dê permissão de execução com <code>chmod +x nome-do-arquivo.AppImage</code> e abra. O Gear Lever também pode integrar o app ao menu do sistema.</p></div></details>
+<details class="faq-item reveal"><summary>Como instalo um AppImage?</summary><div class="faq-body"><p>Baixe o arquivo na Release, dê permissão de execução com <code>chmod +x nome-do-arquivo.AppImage</code> e abra. Para integrar ao menu do sistema, use o <a href="https://flathub.org/apps/it.mijorus.gearlever" target="_blank" rel="noopener noreferrer">Gear Lever</a> (Flathub).</p></div></details>
 <details class="faq-item reveal"><summary>Os arquivos são grandes. Por que não estão no Pages?</summary><div class="faq-body"><p>Cada AppImage tem cerca de 126 a 131 MB. O GitHub Pages serve arquivos estáticos pequenos; por isso os binários ficam nas Releases, e o site apenas linka para eles.</p></div></details>
 <details class="faq-item reveal"><summary>Como sei que o download é íntegro?</summary><div class="faq-body"><p>Cada Release inclui um arquivo <code>.sha256</code>. Baixe os dois arquivos e rode <code>sha256sum -c arquivo.sha256</code>. Se aparecer <code>OK</code>, está correto.</p></div></details></div>
 </div></section>
