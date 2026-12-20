@@ -156,7 +156,7 @@ button { cursor: pointer; }
 
 /* ---------- hero ---------- */
 .hero { position: relative; padding: 96px 0 78px; overflow: hidden; }
-.aurora { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .45; pointer-events: none; animation: drift 18s ease-in-out infinite alternate; }
+.aurora { position: fixed; border-radius: 50%; filter: blur(90px); opacity: .45; pointer-events: none; animation: drift 18s ease-in-out infinite alternate; }
 .aurora.a { width: 620px; height: 620px; top: -260px; left: -180px; background: radial-gradient(circle, var(--brand), transparent 68%); }
 .aurora.b { width: 560px; height: 560px; top: -120px; right: -160px; background: radial-gradient(circle, var(--brand-2), transparent 68%); animation-delay: -7s; }
 [data-theme="light"] .aurora { opacity: .2; }
