@@ -1,4 +1,4 @@
-const CACHE='zenith-shell-v1.1.49';
+const CACHE='zenith-shell-v1.1.50';
 const CORE=['./','./index.html','./manifest.webmanifest','./icons/zenith-192.png','./icons/zenith-512.png'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
