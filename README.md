@@ -19,7 +19,7 @@ zpn-pwa/                   versão web (PWA) do ZPN — v8.1.92
 zplaybook-pwa/             versão web (PWA) do Z Playbook — v1.0.4
 zenithbooks-pwa/           versão web (PWA) do Zenith Books — v0.1.1
 zkompas-pwa/               versão web (PWA) do Z Kompas — v1.1.0
-zenith-pwa/                versão web (PWA) do ZENITH — v1.1.48
+zenith-pwa/                versão web (PWA) do ZENITH — v1.1.49
 favicon.png / favicon.ico  ícone do site
 ```
 
@@ -37,7 +37,7 @@ Todos os cinco apps têm PWA hospedada em subpastas próprias, com `manifest.web
 | `zplaybook-pwa/` | Z Playbook | 1.0.4 |
 | `zenithbooks-pwa/` | Zenith Books | 0.1.1 |
 | `zkompas-pwa/` | Z Kompas | 1.1.0 |
-| `zenith-pwa/` | ZENITH | 1.1.48 |
+| `zenith-pwa/` | ZENITH | 1.1.49 |
 
 Para os três primeiros desta lista, o `index.html` recebeu o link do manifest e o registro
 do service worker (o `web/` original não tinha). Os ícones 192 foram gerados a partir do 512.
@@ -83,4 +83,4 @@ sha256sum -c ZPN-8.1.92-x86_64.AppImage.sha256
 - Pages: branch `main`, pasta `/ (root)`
 - Releases: uma por app/versão, com o `.AppImage` e o `.sha256`
 - Tags atuais: `zpn-v8.1.92`, `zplaybook-v1.0.4`, `zenithbooks-v0.1.1`,
-  `zkompas-v1.1.0`, `zenith-v1.1.48`
+  `zkompas-v1.1.0`, `zenith-v1.1.49`
