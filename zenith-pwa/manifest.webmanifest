@@ -2,7 +2,7 @@
   "id": "./",
   "name": "ZENITH Executive Mentor",
   "short_name": "ZENITH",
-  "description": "ZENITH V1.1.50 · Leitura completa de notas e cards de tarefas reorganizados",
+  "description": "ZENITH V1.1.51 · Menu lateral em overlay, sem deslocar o conteúdo",
   "lang": "pt-BR",
   "start_url": "./index.html",
   "scope": "./",
